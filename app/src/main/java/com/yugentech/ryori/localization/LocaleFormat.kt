@@ -10,7 +10,7 @@ import java.util.Locale
 
 /** The app's current locale, read so that a language switch recomposes whatever uses it. */
 @Composable
-fun currentLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.ROOT
+fun currentLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
 
 /**
  * Today as weekday, day and month ("MONDAY, 9 NOVEMBER", "9 NOVEMBRE LUNDI"…) in the

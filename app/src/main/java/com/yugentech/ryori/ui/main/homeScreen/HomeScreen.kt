@@ -576,9 +576,11 @@ private fun FeaturedPager(
 ) {
     val pagerState = rememberPagerState(pageCount = { recipes.size })
 
-    // Drives the blurred parallax photo behind the top of the screen.
-    LaunchedEffect(pagerState.currentPage, recipes) {
-        onCurrentImageChange(recipes.getOrNull(pagerState.currentPage)?.image)
+    // Drives the blurred parallax photo behind the top of the screen. Uses the page the carousel
+    // is heading to, so the photo starts changing as soon as the card is let go; the background
+    // waits a moment before switching, so pages passed in a fast swipe are skipped.
+    LaunchedEffect(pagerState.targetPage, recipes) {
+        onCurrentImageChange(recipes.getOrNull(pagerState.targetPage)?.image)
     }
 
     Column {

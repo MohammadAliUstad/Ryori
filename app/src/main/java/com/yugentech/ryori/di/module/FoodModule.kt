@@ -1,5 +1,6 @@
 package com.yugentech.ryori.di.module
 
+import com.yugentech.ryori.BuildConfig
 import com.yugentech.ryori.api.cache.ApiCache
 import com.yugentech.ryori.api.cache.CachedApi
 import com.yugentech.ryori.api.repository.FoodRepository
@@ -24,9 +25,11 @@ val foodModule = module {
     }
     single {
         HttpClient {
-            // INFO rather than BODY: recipe responses are large and Explore fires several
-            // requests at once, so logging full bodies slows things down noticeably.
-            install(Logging) { level = LogLevel.INFO }
+            // Debug builds only. INFO rather than BODY: recipe responses are large and Explore
+            // fires several requests at once, so logging full bodies slows things down noticeably.
+            if (BuildConfig.DEBUG) {
+                install(Logging) { level = LogLevel.INFO }
+            }
         }
     }
     // Memory + Room response cache in front of every API call (see CachedApi / CachePolicy).

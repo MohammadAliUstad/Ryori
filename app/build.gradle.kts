@@ -14,16 +14,20 @@ android {
 
     defaultConfig {
         applicationId = "com.yugentech.ryori"
-        minSdk = 33
+        minSdk = 24
         targetSdk = 37
-        versionCode = 4
+        versionCode = 8
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8: shrink, optimise and obfuscate. The mapping file is bundled into the AAB,
+            // so Play deobfuscates crash stack traces automatically.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isDebuggable = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -32,6 +36,7 @@ android {
     }
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -44,10 +49,13 @@ android {
 
     buildFeatures {
         compose = true
+        // BuildConfig.DEBUG gates logging so release builds stay silent
+        buildConfig = true
     }
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.core)

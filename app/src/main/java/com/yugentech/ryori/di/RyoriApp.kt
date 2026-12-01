@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import coil.ImageLoader
 import coil.ImageLoaderFactory
+import com.yugentech.ryori.BuildConfig
 import com.yugentech.ryori.di.module.dataStoreModule
 import com.yugentech.ryori.di.module.databaseModule
 import com.yugentech.ryori.di.module.foodModule
@@ -14,6 +15,8 @@ import com.yugentech.ryori.localization.AppStrings
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
+import org.koin.core.logger.Level
+import timber.log.Timber
 
 class RyoriApp : Application(), ImageLoaderFactory {
 
@@ -25,10 +28,12 @@ class RyoriApp : Application(), ImageLoaderFactory {
 
     override fun onCreate() {
         super.onCreate()
+        // Logs go to Logcat in debug builds only; release plants nothing and R8 strips the calls
+        if (BuildConfig.DEBUG) Timber.plant(Timber.DebugTree())
         AppStrings.init(this)
 
         startKoin {
-            androidLogger()
+            androidLogger(if (BuildConfig.DEBUG) Level.INFO else Level.NONE)
             androidContext(this@RyoriApp)
             modules(
                 dataStoreModule,
