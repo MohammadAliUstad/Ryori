@@ -112,9 +112,13 @@
     <string name="home_todays_favourites">Les favoris du jour</string>
     <string name="home_something_to_sip">Quelque chose à siroter</string>
     <string name="home_browse_by_category">Parcourir par catégorie</string>
+    <string name="greeting_morning">Bonjour ☀️</string>
     <string name="greeting_morning_prompt">Qu\'y a-t-il au petit-déjeuner ?</string>
+    <string name="greeting_afternoon">Bon après-midi 🌤️</string>
     <string name="greeting_afternoon_prompt">Préparons quelque chose de bon</string>
+    <string name="greeting_evening">Bonsoir 🌙</string>
     <string name="greeting_evening_prompt">Qu\'est-ce qu\'on cuisine ce soir ?</string>
+    <string name="greeting_night">Une petite faim nocturne ? 🌙</string>
     <string name="greeting_night_prompt">Quelque chose de rapide et réconfortant</string>
     <string name="see_all">Tout voir</string>
     <string name="home_surprise_me">Surprenez-moi</string>

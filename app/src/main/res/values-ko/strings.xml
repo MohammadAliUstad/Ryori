@@ -110,9 +110,13 @@
     <string name="home_todays_favourites">오늘의 인기 레시피</string>
     <string name="home_something_to_sip">마실 거리</string>
     <string name="home_browse_by_category">카테고리별 둘러보기</string>
+    <string name="greeting_morning">좋은 아침이에요 ☀️</string>
     <string name="greeting_morning_prompt">아침은 뭘 먹을까요?</string>
+    <string name="greeting_afternoon">좋은 오후예요 🌤️</string>
     <string name="greeting_afternoon_prompt">맛있는 걸 계획해 봐요</string>
+    <string name="greeting_evening">좋은 저녁이에요 🌙</string>
     <string name="greeting_evening_prompt">오늘 저녁엔 뭘 요리할까요?</string>
+    <string name="greeting_night">늦은 밤 출출하세요? 🌙</string>
     <string name="greeting_night_prompt">빠르고 든든한 한 끼</string>
     <string name="see_all">모두 보기</string>
     <string name="home_surprise_me">아무거나 추천</string>

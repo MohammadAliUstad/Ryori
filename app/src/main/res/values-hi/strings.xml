@@ -111,9 +111,13 @@
     <string name="home_todays_favourites">आज की पसंदीदा</string>
     <string name="home_something_to_sip">पीने के लिए कुछ</string>
     <string name="home_browse_by_category">श्रेणी से देखें</string>
+    <string name="greeting_morning">सुप्रभात ☀️</string>
     <string name="greeting_morning_prompt">नाश्ते में क्या है?</string>
+    <string name="greeting_afternoon">नमस्कार 🌤️</string>
     <string name="greeting_afternoon_prompt">चलिए कुछ स्वादिष्ट सोचते हैं</string>
+    <string name="greeting_evening">शुभ संध्या 🌙</string>
     <string name="greeting_evening_prompt">आज रात क्या पकाएँ?</string>
+    <string name="greeting_night">देर रात की भूख? 🌙</string>
     <string name="greeting_night_prompt">कुछ जल्दी बनने वाला और सुकून भरा</string>
     <string name="see_all">सभी देखें</string>
     <string name="home_surprise_me">मुझे चौंकाएँ</string>
