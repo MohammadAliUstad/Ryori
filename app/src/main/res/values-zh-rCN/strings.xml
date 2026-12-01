@@ -110,9 +110,13 @@
     <string name="home_todays_favourites">今日人气</string>
     <string name="home_something_to_sip">来点喝的</string>
     <string name="home_browse_by_category">按类别浏览</string>
+    <string name="greeting_morning">早上好 ☀️</string>
     <string name="greeting_morning_prompt">早餐吃什么？</string>
+    <string name="greeting_afternoon">下午好 🌤️</string>
     <string name="greeting_afternoon_prompt">来计划点好吃的吧</string>
+    <string name="greeting_evening">晚上好 🌙</string>
     <string name="greeting_evening_prompt">今晚做什么呢？</string>
+    <string name="greeting_night">深夜嘴馋了？ 🌙</string>
     <string name="greeting_night_prompt">来点快手又暖心的</string>
     <string name="see_all">查看全部</string>
     <string name="home_surprise_me">随便来一个</string>

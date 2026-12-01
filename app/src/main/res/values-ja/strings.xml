@@ -110,9 +110,13 @@
     <string name="home_todays_favourites">今日の人気レシピ</string>
     <string name="home_something_to_sip">ちょっと一杯</string>
     <string name="home_browse_by_category">カテゴリから探す</string>
+    <string name="greeting_morning">おはようございます ☀️</string>
     <string name="greeting_morning_prompt">朝ごはんは何にしますか？</string>
+    <string name="greeting_afternoon">こんにちは 🌤️</string>
     <string name="greeting_afternoon_prompt">おいしいものを考えましょう</string>
+    <string name="greeting_evening">こんばんは 🌙</string>
     <string name="greeting_evening_prompt">今夜は何を作りましょう？</string>
+    <string name="greeting_night">夜ふかしの小腹？ 🌙</string>
     <string name="greeting_night_prompt">手早くできてほっとするもの</string>
     <string name="see_all">すべて表示</string>
     <string name="home_surprise_me">おまかせ</string>

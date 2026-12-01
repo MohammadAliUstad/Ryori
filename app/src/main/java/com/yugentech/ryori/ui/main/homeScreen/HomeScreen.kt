@@ -450,15 +450,16 @@ private fun LoadingCrossfade(
 
 @Composable
 private fun Greeting() {
-    // The line changes with the time of day.
-    val promptRes = remember {
+    // The greeting and the line under it change with the time of day.
+    val (greetingRes, promptRes) = remember {
         when (LocalTime.now().hour) {
-            in 5..11 -> R.string.greeting_morning_prompt
-            in 12..16 -> R.string.greeting_afternoon_prompt
-            in 17..21 -> R.string.greeting_evening_prompt
-            else -> R.string.greeting_night_prompt
+            in 5..11 -> R.string.greeting_morning to R.string.greeting_morning_prompt
+            in 12..16 -> R.string.greeting_afternoon to R.string.greeting_afternoon_prompt
+            in 17..21 -> R.string.greeting_evening to R.string.greeting_evening_prompt
+            else -> R.string.greeting_night to R.string.greeting_night_prompt
         }
     }
+    val greeting = stringResource(greetingRes)
     val prompt = stringResource(promptRes)
     Column(
         modifier = Modifier.padding(
@@ -467,6 +468,11 @@ private fun Greeting() {
             top = MaterialTheme.spacing.s
         )
     ) {
+        Text(
+            text = greeting,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         Text(
             text = prompt,
             style = MaterialTheme.typography.headlineMedium,
