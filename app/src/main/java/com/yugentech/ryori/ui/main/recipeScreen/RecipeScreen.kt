@@ -257,14 +257,14 @@ private fun RecipeContent(
                         .padding(top = MaterialTheme.spacing.m)
                 ) {
                     recipe.videoUrl?.let { url ->
-                        Button(onClick = { uriHandler.openUri(url) }, modifier = Modifier.weight(1f)) {
+                        Button(onClick = { uriHandler.openUri(url) }, modifier = Modifier.weight(1f).height(56.dp)) {
                             Icon(Icons.Rounded.PlayCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(MaterialTheme.spacing.s))
                             Text(stringResource(R.string.recipe_watch_video))
                         }
                     }
                     recipe.sourceUrl?.let { url ->
-                        FilledTonalButton(onClick = { uriHandler.openUri(url) }, modifier = Modifier.weight(1f)) {
+                        FilledTonalButton(onClick = { uriHandler.openUri(url) }, modifier = Modifier.weight(1f).height(56.dp)) {
                             Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(MaterialTheme.spacing.s))
                             Text(stringResource(R.string.recipe_source))
