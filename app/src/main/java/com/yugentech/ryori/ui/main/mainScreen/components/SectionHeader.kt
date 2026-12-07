@@ -26,15 +26,6 @@ import com.yugentech.ryori.theme.tokens.dimensions.AppAnimations
 import com.yugentech.ryori.theme.tokens.icons
 import com.yugentech.ryori.theme.tokens.spacing
 
-/**
- * A group's heading: an icon and a bold title in the primary colour. When the title changes (a
- * language switch, say) the new one slides up in place of the old, as in Sessions and Quill.
- *
- * compact = true uses the tighter settings-page spacing (16dp top / 8dp bottom) for stacked
- * settings sections such as Appearance; the default (24dp / 12dp) separates content sections.
- * [startPadding] defaults to Ryori's inset; the language screen passes 0 to sit flush with its
- * rows, as Sessions' headers do (Quill's language screen does the same).
- */
 @Composable
 fun SectionHeader(
     icon: ImageVector,

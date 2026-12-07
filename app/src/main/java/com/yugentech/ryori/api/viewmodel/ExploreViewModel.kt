@@ -25,14 +25,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class ExploreUiState(
-    // Each section loads on its own and shows as soon as it's in, with a skeleton until then.
     val categoriesLoading: Boolean = true,
     val areasLoading: Boolean = true,
     val ingredientsLoading: Boolean = true,
     val drinksLoading: Boolean = true,
-    // Set only when every section failed; then the whole screen shows the error.
     val error: AppError? = null,
-    // One-off problem shown as a toast: a failed surprise, or sections that couldn't load.
     val notice: AppError? = null,
     val categories: List<Category> = emptyList(),
     val areas: List<Area> = emptyList(),
@@ -43,26 +40,21 @@ data class ExploreUiState(
     val searchResults: List<RecipeSummary> = emptyList(),
     val searchError: AppError? = null,
     val surpriseInProgress: RecipeType? = null
-) {
-    val isSearchMode: Boolean get() = query.isNotBlank()
-}
+)
 
 class ExploreViewModel(
     private val repository: RecipeRepository,
     settings: SettingsRepository
 ) : ViewModel() {
-
     private val _uiState = MutableStateFlow(ExploreUiState())
     val uiState: StateFlow<ExploreUiState> = _uiState.asStateFlow()
 
     private var searchJob: Job? = null
 
-    // A reload (retry, or vegetarian mode changing) replaces one still in flight.
     private var loadJob: Job? = null
 
     init {
         load()
-        // Vegetarian mode changes the categories, ingredients and search results on offer.
         viewModelScope.launch {
             settings.vegetarianMode.drop(1).collect {
                 load()
@@ -85,8 +77,6 @@ class ExploreViewModel(
                 )
             }
 
-            // Each section is shown the moment its own request finishes, so a slow one (the
-            // cuisine checks, on a cold cache) no longer holds up the rest.
             val results = listOf(
                 async {
                     repository.getCategories().also { result ->
@@ -96,8 +86,6 @@ class ExploreViewModel(
                     }
                 },
                 async {
-                    // Cuisines show in batches as they're found; the section stays "loading" (with a few
-                    // trailing skeleton pills) until the last check is in.
                     repository.getAreas(
                         onProgress = { found -> _uiState.update { it.copy(areas = found) } }
                     ).also { result ->
@@ -120,8 +108,6 @@ class ExploreViewModel(
                 }
             ).awaitAll()
 
-            // One failing endpoint just hides its section (with a toast saying why). Only show
-            // the error state if nothing at all came back.
             val nothingLoaded = results.all { it.isFailure }
             val firstError = results.firstNotNullOfOrNull { it.appErrorOrNull() }
             _uiState.update {
@@ -133,7 +119,6 @@ class ExploreViewModel(
         }
     }
 
-    // Debounced search across meals and drinks as the user types.
     fun onQueryChange(query: String) {
         searchJob?.cancel()
         if (query.isBlank()) {
@@ -142,13 +127,10 @@ class ExploreViewModel(
             }
             return
         }
-        // Searching from the first keystroke, not after the debounce: otherwise the empty
-        // results during the delay read as "No recipes found" until the real results land.
         _uiState.update { it.copy(query = query, isSearching = true, searchError = null) }
         searchJob = viewModelScope.launch {
             delay(350)
             val result = repository.search(query.trim())
-            // A newer query may have cancelled this one mid-request; don't let it overwrite.
             ensureActive()
             _uiState.update {
                 it.copy(
@@ -162,7 +144,6 @@ class ExploreViewModel(
 
     fun clearSearch() = onQueryChange("")
 
-    // Re-runs the current search, e.g. after a connection error.
     fun retrySearch() = onQueryChange(_uiState.value.query)
 
     fun dismissNotice() = _uiState.update { it.copy(notice = null) }

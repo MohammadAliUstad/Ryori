@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import com.yugentech.ryori.theme.tokens.spacing
-import com.yugentech.ryori.ui.config.attributionsScreen.components.AttributionCarousel // Import the carousel
+import com.yugentech.ryori.ui.config.attributionsScreen.components.AttributionCarousel
 import com.yugentech.ryori.ui.config.attributionsScreen.components.AttributionsTopBar
 import com.yugentech.ryori.ui.config.attributionsScreen.components.LibraryItem
 import com.yugentech.ryori.ui.config.attributionsScreen.components.OpenSourceCard
@@ -54,7 +54,6 @@ fun AttributionsScreen(
         containerColor = MaterialTheme.colorScheme.background
     ) { scaffoldPadding ->
         val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
-        // The side inset each item takes itself, so the carousel can run edge to edge
         val sidePadding = PaddingValues(
             start = MaterialTheme.spacing.m + scaffoldPadding.calculateStartPadding(layoutDirection),
             end = MaterialTheme.spacing.m + scaffoldPadding.calculateEndPadding(layoutDirection)
@@ -74,8 +73,6 @@ fun AttributionsScreen(
                 Box(Modifier.padding(sidePadding)) { OpenSourceCard(githubUrl = GITHUB_URL) }
             }
 
-            // Inset inside the pager instead, so the cards line up with the rest at rest but
-            // slide out to the screen edges while scrolling
             item { AttributionCarousel(contentPadding = sidePadding) }
 
             item {
@@ -83,7 +80,6 @@ fun AttributionsScreen(
                     SectionHeader(
                         title = stringResource(R.string.attributions_libraries),
                         icon = Icons.Default.IntegrationInstructions,
-                        // Sessions' header spacing: flush with the rows, 16dp above and 8dp below
                         compact = true,
                         startPadding = 0.dp
                     )

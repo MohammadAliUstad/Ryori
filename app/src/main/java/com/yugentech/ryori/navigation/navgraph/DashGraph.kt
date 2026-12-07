@@ -31,7 +31,6 @@ fun NavGraphBuilder.dashGraph(
         navController.navigate(screen.route) { launchSingleTop = true }
     }
 
-    // The first-run intro: finishing or skipping it saves that it's done and lands on Main.
     composable(AppScreen.Onboarding.route) {
         OnboardingScreen(
             onFinish = {
@@ -44,7 +43,6 @@ fun NavGraphBuilder.dashGraph(
         )
     }
 
-    // The intro again, from Settings: finishing, skipping or backing out returns there.
     composable(AppScreen.OnboardingReplay.route) {
         OnboardingScreen(
             onFinish = { navController.popBackStack() },
@@ -53,7 +51,6 @@ fun NavGraphBuilder.dashGraph(
     }
 
     composable(AppScreen.Main.route) { backStackEntry ->
-        // Screens pushed on top of Main can ask for a different tab when they pop back to it.
         val requestedTab by backStackEntry.savedStateHandle
             .getStateFlow<String?>(AppScreen.REQUESTED_TAB, null)
             .collectAsState()
@@ -80,7 +77,6 @@ fun NavGraphBuilder.dashGraph(
         )
     }
 
-    // Arguments are read raw: Navigation decodes the URL-encoded path segments itself.
     composable(AppScreen.RecipeList.route) { backStackEntry ->
         val filter = backStackEntry.arguments?.getString("filter")
             ?.let { runCatching { RecipeFilter.valueOf(it) }.getOrNull() }

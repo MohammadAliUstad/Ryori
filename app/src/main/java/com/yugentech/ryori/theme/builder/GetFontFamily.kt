@@ -7,7 +7,6 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import com.yugentech.ryori.theme.AppFont
 
-// Builds a variable FontFamily from the selected AppFont with all weight variants
 @OptIn(ExperimentalTextApi::class)
 fun getFontFamily(appFont: AppFont): FontFamily {
     return FontFamily(

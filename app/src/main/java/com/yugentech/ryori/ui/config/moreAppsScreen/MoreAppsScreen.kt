@@ -116,15 +116,11 @@ private data class SisterApp(
     @param:StringRes val tagline: Int,
     val packageName: String,
     @param:DrawableRes val animatedIcon: Int,
-    // Launcher background colour, so the icon sits on the same tile as on the home screen.
     val iconBackground: Color,
-    // The launcher-style vectors have padding baked in, so each one is drawn larger than its
-    // tile and clipped. Tuned per icon.
     val iconSize: Dp,
     val animationMillis: Long,
     val facts: List<Fact>,
     val features: List<Feature>,
-    // Not out yet: a Coming soon label stands in for the Play Store buttons.
     val comingSoon: Boolean = false
 )
 
@@ -225,13 +221,10 @@ private val mynt = SisterApp(
     tagline = R.string.mynt_tagline,
     packageName = "com.yugentech.mynt",
     animatedIcon = R.drawable.avd_mynt,
-    iconBackground = Color(0xFFFBF6E4),
-    // Drawn larger than the tile, as Mynt itself does, so the wallet fills it.
+    iconBackground = Color(0xFFFFF2C4),
     iconSize = 132.dp,
     animationMillis = 1300,
-    // Out on the Play Store now, so it gets the Get on Play Store button (no store stats yet)
     facts = emptyList(),
-    // Mynt's own key features, from its Meet Mynt screen.
     features = listOf(
         Feature(
             Icons.Outlined.KeyboardVoice,
@@ -274,7 +267,6 @@ private val hajime = SisterApp(
     iconBackground = Color(0xFFF5F0E8),
     iconSize = 156.dp,
     animationMillis = 1660,
-    // Not on the store yet, so its card has no stats strip.
     facts = emptyList(),
     features = listOf(
         Feature(
@@ -310,10 +302,8 @@ private val hajime = SisterApp(
     )
 )
 
-// The other apps, in the family's order, as the screen and the sheet list them.
 private val sisterApps = listOf(quill, mynt, hajime, sessions)
 
-// Where each app's carousel starts in the primary / secondary / tertiary cycle.
 private val CarouselColorOffsets = listOf(0, 1, 2, 0)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -366,11 +356,9 @@ fun MoreAppsScreen(
                 item(key = "${app.name}_features") {
                     Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m)) {
                         SectionLabel(stringResource(R.string.more_apps_key_features))
-                        // Each carousel starts on the next colour along, so neighbours don't repeat.
                         FeatureCarousel(features = app.features, colorOffset = CarouselColorOffsets[appIndex])
                     }
                 }
-                // Between the apps, and between the last app and the closing card.
                 item(key = "${app.name}_divider") { SectionDivider() }
             }
 
@@ -399,7 +387,6 @@ private fun IntroText() {
     }
 }
 
-// A quiet break between sections: two hairlines with a small star in the middle.
 @Composable
 private fun SectionDivider() {
     Row(
@@ -465,7 +452,6 @@ private fun AppHeroCard(app: SisterApp, onGetApp: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m)
             ) {
-                // Tap the icon to replay its animation, like the About card.
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
@@ -538,7 +524,6 @@ private fun AppHeroCard(app: SisterApp, onGetApp: () -> Unit) {
                     color = MaterialTheme.colorScheme.outlineVariant
                 )
 
-                // Play Store-style strip of quick facts.
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -660,7 +645,6 @@ private fun ClosingCard() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // One simple icon per app, in the same order as the headline below.
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OverviewIcon(icon = Icons.Outlined.LunchDining, contentDescription = "Ryori")
                 OverviewIcon(icon = Icons.Outlined.AutoStories, contentDescription = "Quill")
@@ -704,8 +688,6 @@ private fun OverviewIcon(icon: ImageVector, contentDescription: String) {
     }
 }
 
-// Same approach as the About card's burger: an AnimatedVectorDrawable in an ImageView,
-// restarted whenever isAnimating flips to true.
 @Composable
 private fun AnimatedAppIcon(
     @DrawableRes drawableRes: Int,
@@ -728,13 +710,6 @@ private fun AnimatedAppIcon(
     )
 }
 
-// ============================== Sheet ==============================
-
-/**
- * The short version of this screen, opened from the More tab's About section: each app's icon,
- * name and tagline with a Play Store button, then a link to the full screen. Tapping an icon
- * plays its animation.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MoreFromUsSheet(onDismiss: () -> Unit, onSeeAll: () -> Unit) {
@@ -748,7 +723,6 @@ fun MoreFromUsSheet(onDismiss: () -> Unit, onSeeAll: () -> Unit) {
             onDismissRequest = onDismiss,
             sheetState = sheetState,
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            // Sessions' sheet handle: a small pill with roomy padding, so it's easy to grab.
             dragHandle = {
                 Box(
                     modifier = Modifier
@@ -808,7 +782,6 @@ fun MoreFromUsSheet(onDismiss: () -> Unit, onSeeAll: () -> Unit) {
                             AnimatedAppIcon(
                                 drawableRes = app.animatedIcon,
                                 isAnimating = isAnimating,
-                                // Scaled from the full screen's 88dp tile to the sheet's 56dp one.
                                 modifier = Modifier.requiredSize(app.iconSize * (56f / 88f))
                             )
                         }
@@ -817,7 +790,6 @@ fun MoreFromUsSheet(onDismiss: () -> Unit, onSeeAll: () -> Unit) {
 
                 TextButton(
                     onClick = {
-                        // Slides the sheet away first, so it doesn't vanish under the new screen.
                         scope.launch { sheetState.hide() }.invokeOnCompletion {
                             onDismiss()
                             onSeeAll()
@@ -923,7 +895,6 @@ private fun SheetAppRow(
     }
 }
 
-// Stands in for the Play Store button until an app is out.
 @Composable
 private fun ComingSoonLabel() {
     Surface(
@@ -939,7 +910,6 @@ private fun ComingSoonLabel() {
     }
 }
 
-// Play Store app if installed, otherwise the store's web page.
 private fun openStore(context: Context, packageName: String) {
     val market = Intent(Intent.ACTION_VIEW, "market://details?id=$packageName".toUri())
     val web = Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=$packageName".toUri())

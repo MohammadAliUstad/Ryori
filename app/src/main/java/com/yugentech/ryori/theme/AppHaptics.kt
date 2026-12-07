@@ -8,7 +8,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 
-// Passes haptics through to the system only while the "Haptic feedback" setting is on.
 private class GatedHapticFeedback(
     private val system: HapticFeedback,
     private val enabled: () -> Boolean
@@ -18,9 +17,6 @@ private class GatedHapticFeedback(
     }
 }
 
-// RyoriTheme provides this as LocalHapticFeedback, so every haptic in the app (ours and the
-// framework's, such as text selection handles) follows the setting. The system's own touch
-// feedback setting still applies underneath.
 @Composable
 internal fun rememberGatedHaptics(enabled: Boolean): HapticFeedback {
     val system = LocalHapticFeedback.current

@@ -1,22 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    RYORI BURGER, ANIMATED VECTOR (splash screen)
-    Converted from art/burger-vanilla-animated.svg (SMIL). Android can't play SMIL, so each
-    effect is rebuilt with vector properties:
-      - bun drop-in / rise-up  -> group translateY, two steps (overshoot, then settle),
-                                  fading in (fillAlpha / strokeAlpha) over the first 400ms
-      - patty + lettuce fade    -> fillAlpha / strokeAlpha (groups have no opacity in AVDs)
-      - sesame seed pop         -> strokeWidth 0 -> 3 -> 2
-    Splash version of avd_ryori_burger: starts from the hidden state (the splash plays it once from
-    the beginning) and is wrapped in a 0.62 scale group so the burger sits inside the circular
-    splash icon mask (the SplashScreen API crops the icon to a circle about 2/3 of its size).
-
-    Timeline (~1.12s):
-         0 -  525ms  top bun drops in / bottom bun rises (overshoot)
-       525 -  700ms  both settle
-       300 -  500ms  patty + lettuce fade in
-       620 - 1120ms  sesame seeds pop, centre -> left -> right
--->
 <animated-vector
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
@@ -34,7 +16,6 @@
                 android:pivotY="16"
                 android:scaleX="0.62"
                 android:scaleY="0.62">
-            <!-- Top bun + sesame seeds -->
             <group
                 android:name="top_bun"
                 android:translateY="-14">
@@ -67,14 +48,12 @@
                     android:pathData="M21,9 L21,11" />
             </group>
 
-            <!-- Patty -->
             <path
                 android:name="patty"
                 android:fillColor="#6B2D07"
                 android:fillAlpha="0"
                 android:pathData="M3.5,14 H28.5 A0.5,0.5 0 0 1 29,14.5 V16.5 A0.5,0.5 0 0 1 28.5,17 H3.5 A0.5,0.5 0 0 1 3,16.5 V14.5 A0.5,0.5 0 0 1 3.5,14 Z" />
 
-            <!-- Lettuce wave -->
             <path
                 android:name="lettuce"
                 android:strokeColor="#15803D"
@@ -84,7 +63,6 @@
                 android:strokeLineJoin="round"
                 android:pathData="M4,16l1.5,1c0.9,0.6,2.1,0.6,3,0c0.9-0.6,2.1-0.6,3,0c0.9,0.6,2.1,0.6,3,0c0.9-0.6,2.1-0.6,3,0c0.9,0.6,2.1,0.6,3,0c0.9-0.6,2.1-0.6,3,0c0.9,0.6,2.1,0.6,3,0l1.5-1" />
 
-            <!-- Bottom bun -->
             <group
                 android:name="bottom_bun"
                 android:translateY="14">
@@ -113,7 +91,6 @@
         </vector>
     </aapt:attr>
 
-    <!-- Top bun: drop in from above, overshoot, settle -->
     <target android:name="top_bun">
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
@@ -133,7 +110,6 @@
         </aapt:attr>
     </target>
 
-    <!-- Bottom bun: rise from below, overshoot, settle -->
     <target android:name="bottom_bun">
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
@@ -153,8 +129,6 @@
         </aapt:attr>
     </target>
 
-    <!-- Buns fade in as they move: fully shown 400ms into the 525ms drop / rise, before the
-         overshoot settles. Fill and stroke together (paths have no single opacity). -->
     <target android:name="top_bun_body">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
@@ -210,13 +184,6 @@
         </aapt:attr>
     </target>
 
-    <!--
-        Delayed pieces start with a "hold" animator (valueFrom == valueTo) instead of a
-        startOffset, so they're hidden from the very first frame of a replay rather than
-        showing their rest value until the delay passes.
-    -->
-
-    <!-- Patty + lettuce fade in -->
     <target android:name="patty">
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
@@ -251,7 +218,6 @@
         </aapt:attr>
     </target>
 
-    <!-- Sesame seeds pop in one after another -->
     <target android:name="seed_center">
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">

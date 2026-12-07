@@ -13,7 +13,6 @@ import com.yugentech.ryori.theme.config.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
-import timber.log.Timber
 
 class ThemeDataStore(
     private val dataStore: DataStore<Preferences>
@@ -26,14 +25,11 @@ class ThemeDataStore(
         private val APP_FONT_KEY = stringPreferencesKey("app_font")
     }
 
-    // Stream that converts raw DataStore preferences into a ThemeConfiguration object
     val themeConfiguration: Flow<ThemeConfiguration> = dataStore.data
         .catch {
-            Timber.e(it, "Error reading theme preferences")
             emit(emptyPreferences())
         }
         .map { prefs ->
-            // Safely convert stored strings back to Enums, defaulting if invalid
             val savedFontName = prefs[APP_FONT_KEY] ?: AppFont.Google.name
             val appFont = try {
                 AppFont.valueOf(savedFontName)
@@ -50,9 +46,7 @@ class ThemeDataStore(
             )
         }
 
-    // Saves the current theme configuration to disk
     suspend fun updateThemeConfig(config: ThemeConfiguration) {
-        Timber.d("Saving theme config: Font=${config.appFont}, Mode=${config.themeMode}...")
         dataStore.edit { prefs ->
             prefs[THEME_MODE_KEY] = config.themeMode.name
             prefs[COLOR_THEME_KEY] = config.colorTheme.name
@@ -60,11 +54,5 @@ class ThemeDataStore(
             prefs[IS_AMOLED_MODE_KEY] = config.isAmoledMode
             prefs[APP_FONT_KEY] = config.appFont.name
         }
-    }
-
-    // Clears all stored theme preferences
-    suspend fun resetToDefaults() {
-        Timber.i("Resetting theme preferences to default")
-        dataStore.edit { it.clear() }
     }
 }

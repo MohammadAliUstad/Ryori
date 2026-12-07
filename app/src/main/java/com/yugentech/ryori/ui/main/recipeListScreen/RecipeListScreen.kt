@@ -51,8 +51,6 @@ import com.yugentech.ryori.ui.main.mainScreen.components.ErrorState
 import com.yugentech.ryori.ui.main.mainScreen.components.RecipeCard
 import org.koin.androidx.compose.koinViewModel
 
-// One grid screen for every "browse" destination: a category, cuisine, ingredient, letter,
-// drink category, or all non-alcoholic drinks.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecipeListScreen(
@@ -75,8 +73,6 @@ fun RecipeListScreen(
                 title = {
                     Column {
                         Text(text = filter.titleFor(value), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        // Always laid out (empty while loading) so the title doesn't jump up when
-                        // the count arrives.
                         Text(
                             text = if (!uiState.isLoading && uiState.error == null) pluralStringResource(R.plurals.recipes_count, uiState.recipes.size, uiState.recipes.size) else "",
                             style = MaterialTheme.typography.bodyMedium,

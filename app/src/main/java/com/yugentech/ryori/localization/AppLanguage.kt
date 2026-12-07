@@ -3,12 +3,6 @@ package com.yugentech.ryori.localization
 import androidx.annotation.StringRes
 import com.yugentech.ryori.R
 
-/**
- * The languages Ryori ships in. [tag] is the BCP 47 tag the app's locale is set to (and the
- * one listed in `res/xml/locales_config.xml`); [nativeName] is the language's name in itself,
- * which never changes with the app's language, so anyone can find their own in the list;
- * [displayName] is its name in the current app language, shown under it.
- */
 enum class AppLanguage(
     val tag: String,
     val nativeName: String,
@@ -26,7 +20,6 @@ enum class AppLanguage(
     Russian("ru", "Русский", R.string.language_name_russian);
 
     companion object {
-        /** The language a stored or system tag stands for, matching on the language when the region differs. */
         fun fromTag(tag: String?): AppLanguage? {
             if (tag.isNullOrBlank()) return null
             entries.firstOrNull { it.tag.equals(tag, ignoreCase = true) }?.let { return it }

@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 
-// The user's profile and preferences, stored on the device (no account needed).
 data class UserSettings(
     val chefName: String = DEFAULT_CHEF_NAME,
     val hapticsEnabled: Boolean = true,
@@ -26,7 +25,6 @@ data class UserSettings(
 }
 
 class SettingsRepository(private val dataStore: DataStore<Preferences>) {
-
     private object Keys {
         val CHEF_NAME = stringPreferencesKey("chef_name")
         val HAPTICS = booleanPreferencesKey("haptics_enabled")
@@ -35,7 +33,6 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
         val ONBOARDING_DONE = booleanPreferencesKey("onboarding_completed")
     }
 
-    // An unreadable preferences file falls back to the defaults instead of crashing the app.
     val settings: Flow<UserSettings> = dataStore.data
         .catch { e ->
             if (e !is IOException) throw e
@@ -53,7 +50,6 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
 
     val vegetarianMode: Flow<Boolean> = settings.map { it.vegetarianMode }.distinctUntilChanged()
 
-    // Whether the first-run intro has been finished (or skipped).
     val onboardingCompleted: Flow<Boolean> = dataStore.data
         .catch { e ->
             if (e !is IOException) throw e

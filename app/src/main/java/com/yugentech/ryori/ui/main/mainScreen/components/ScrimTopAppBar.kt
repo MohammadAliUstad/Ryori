@@ -18,14 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 
-/**
- * The transparent top bar of the main pages. The same code in Sessions and Ryori (only the
- * package differs), so their bars look and behave as mirrors of each other.
- *
- * Transparent at rest so the page shows through; once content scrolls under it, a soft scrim
- * fades in from the top, as Quill's Library does. [scrollBehavior] tells it when content is
- * under it (the page must be wired to its nestedScrollConnection).
- */
 @Composable
 fun ScrimTopAppBar(
     title: @Composable () -> Unit,

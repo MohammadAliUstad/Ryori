@@ -24,7 +24,6 @@ data class RecipeUiState(
     val error: AppError? = null,
     val recipe: Recipe? = null,
     val related: List<RecipeSummary> = emptyList(),
-    // Indices of ingredients the user has ticked off while cooking.
     val checkedIngredients: Set<Int> = emptySet()
 )
 
@@ -33,11 +32,9 @@ class RecipeViewModel(
     private val kitchen: KitchenRepository,
     settings: SettingsRepository
 ) : ViewModel() {
-
     private val _uiState = MutableStateFlow(RecipeUiState())
     val uiState: StateFlow<RecipeUiState> = _uiState.asStateFlow()
 
-    // "Keep screen on" preference: the screen stays awake while a recipe is open.
     val keepScreenOn: StateFlow<Boolean> = settings.settings
         .map { it.keepScreenOn }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
@@ -54,7 +51,6 @@ class RecipeViewModel(
             repository.getRecipe(type, id)
                 .onSuccess { recipe ->
                     _uiState.update { it.copy(isLoading = false, recipe = recipe) }
-                    // Recently viewed + stats (loadedKey above keeps recompositions from counting twice).
                     kitchen.recordRecipeView(recipe)
                     val related = repository.getRelated(recipe, limit = 10).getOrDefault(emptyList())
                     _uiState.update { it.copy(related = related) }

@@ -38,8 +38,6 @@ fun SettingsListItem(
 ) {
     val shape = itemShape(index, totalCount)
 
-    // The arrow sits beside the ListItem rather than in its trailing slot: ListItem pins trailing
-    // content to the top once the subtitle wraps to three lines, and this keeps it centred
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
@@ -88,7 +86,6 @@ fun SettingsListItem(
             )
         )
 
-        // ListItem's own end padding gives the same 16dp gap before the arrow as before
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,

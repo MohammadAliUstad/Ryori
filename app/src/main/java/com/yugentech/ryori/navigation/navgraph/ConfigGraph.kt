@@ -24,7 +24,6 @@ fun NavGraphBuilder.configGraph(
         )
     }
 
-    // Settings > Language: the app's own language, apart from the phone's
     composable(AppScreen.Language.route) {
         LanguageScreen(onNavigateBack = { navController.popBackStack() })
     }

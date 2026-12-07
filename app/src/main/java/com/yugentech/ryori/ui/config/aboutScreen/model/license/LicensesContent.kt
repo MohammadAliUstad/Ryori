@@ -13,11 +13,6 @@ object LicensesContent {
             url = "https://kotlinlang.org/"
         ),
         Library(
-            name = "Firebase",
-            author = "Google",
-            url = "https://firebase.google.com/"
-        ),
-        Library(
             name = "Koin",
             author = "InsertKoinIO",
             url = "https://insert-koin.io/"
@@ -33,16 +28,6 @@ object LicensesContent {
             url = "https://github.com/airbnb/lottie-android"
         ),
         Library(
-            name = "Timber",
-            author = "Jake Wharton",
-            url = "https://github.com/JakeWharton/timber"
-        ),
-        Library(
-            name = "Accompanist",
-            author = "Google",
-            url = "https://github.com/google/accompanist"
-        ),
-        Library(
             name = "Room",
             author = "Android Jetpack",
             url = "https://developer.android.com/training/data-storage/room"
@@ -51,21 +36,6 @@ object LicensesContent {
             name = "DataStore",
             author = "Android Jetpack",
             url = "https://developer.android.com/topic/libraries/architecture/datastore"
-        ),
-        Library(
-            name = "WorkManager",
-            author = "Android Jetpack",
-            url = "https://developer.android.com/topic/libraries/architecture/workmanager"
-        ),
-        Library(
-            name = "ExoPlayer",
-            author = "Android Jetpack",
-            url = "https://developer.android.com/media/media3/exoplayer"
-        ),
-        Library(
-            name = "Google Play Billing",
-            author = "Google",
-            url = "https://developer.android.com/google/play/billing"
         ),
         Library(
             name = "Coroutines",

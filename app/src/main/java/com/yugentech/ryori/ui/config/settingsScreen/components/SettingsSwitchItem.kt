@@ -50,8 +50,6 @@ fun SettingsSwitchItem(
         label = "settingsSwitchContentAlpha"
     )
 
-    // The switch sits beside the ListItem rather than in its trailing slot: ListItem pins trailing
-    // content to the top once the subtitle wraps to three lines, and this keeps it centred
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -91,7 +89,6 @@ fun SettingsSwitchItem(
         )
     )
 
-    // ListItem's own end padding gives the same 16dp gap before the switch as before
     Switch(
         checked = checked,
         onCheckedChange = onCheckedChange,

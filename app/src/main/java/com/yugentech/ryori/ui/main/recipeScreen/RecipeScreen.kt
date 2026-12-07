@@ -6,9 +6,6 @@ import com.yugentech.ryori.R
 import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,21 +28,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.FormatListNumbered
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.ShoppingBasket
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -55,13 +48,10 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -78,8 +68,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -127,7 +115,6 @@ fun RecipeScreen(
     val uiState by viewModel.uiState.collectAsState()
     val keepScreenOn by viewModel.keepScreenOn.collectAsState()
 
-    // "Keep screen on" (More > Your Kitchen): no dimming while cooking from this recipe.
     val rootView = LocalView.current
     DisposableEffect(rootView, keepScreenOn) {
         rootView.keepScreenOn = keepScreenOn
@@ -139,7 +126,6 @@ fun RecipeScreen(
     val density = LocalDensity.current
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
-    // Same trigger as Quill's book details: show the title once the page has scrolled a bit.
     val showTopBarTitle by remember {
         derivedStateOf {
             listState.firstVisibleItemIndex > 0 ||
@@ -198,7 +184,6 @@ private fun RecipeContent(
     val uriHandler = LocalUriHandler.current
     val horizontal = Modifier.padding(horizontal = MaterialTheme.spacing.m)
 
-    // No extra bottom padding: the list ends with just the navigation bar's height (nav_bar_space).
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize()
@@ -347,7 +332,6 @@ private fun RecipeContent(
         }
 
         item(key = "nav_bar_space") {
-            // As in Sessions, content ends 8dp above the navigation bar
             Spacer(Modifier.padding(bottom = 8.dp).windowInsetsBottomHeight(WindowInsets.navigationBars))
         }
     }
@@ -369,7 +353,6 @@ private fun Hero(recipe: Recipe) {
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
         )
-        // Fades the photo into the page so the title reads as part of the same surface.
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -393,10 +376,6 @@ private fun InfoChip(
     val haptic = LocalHapticFeedback.current
     val shape = RoundedCornerShape(MaterialTheme.corners.pill)
 
-    // Every chip gets the same fixed height with its text centred. Tappable ones use a
-    // clickable modifier rather than Surface(onClick), which would enforce Material's 48dp
-    // minimum touch height and make them sit taller than the plain chips in the same row;
-    // emoji (cuisine flags) also have a taller line box than plain text.
     Surface(
         shape = shape,
         color = container,
@@ -426,7 +405,6 @@ private fun InfoChip(
     }
 }
 
-// Grouped three-card summary, Quill's insights glance style.
 @Composable
 private fun GlanceRow(recipe: Recipe, modifier: Modifier = Modifier) {
     val third = when (recipe.type) {
@@ -562,8 +540,6 @@ private fun IngredientRow(
 
 @Composable
 private fun StepRow(number: Int, text: String, shape: Shape, modifier: Modifier = Modifier) {
-    // One-line steps are centred on the number circle. Longer steps stay top-aligned, with the
-    // text nudged down so its first line sits level with the circle instead of above it.
     var lineCount by remember(text) { mutableIntStateOf(1) }
     val isSingleLine = lineCount <= 1
 

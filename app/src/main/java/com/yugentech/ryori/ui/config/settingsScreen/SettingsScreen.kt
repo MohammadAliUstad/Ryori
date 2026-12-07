@@ -54,7 +54,6 @@ import com.yugentech.ryori.ui.main.mainScreen.components.SectionHeader
 import com.yugentech.ryori.ui.main.mainScreen.components.ToastMessage
 import org.koin.androidx.compose.koinViewModel
 
-// Which sheet or dialog is open. Saved by name so it survives rotation.
 private enum class MoreOverlay { NONE, NAME, CLEAR_CACHE, CLEAR_RECENT, EXIT, MORE_APPS }
 
 private data class AboutRow(val title: String, val subtitle: String, val onClick: () -> Unit)
@@ -84,7 +83,6 @@ fun MoreScreen(
     val show: (MoreOverlay) -> Unit = { overlayName = it.name }
     val dismiss: () -> Unit = { overlayName = MoreOverlay.NONE.name }
 
-    // Switch rows: a toggle-on or toggle-off pulse, then the change.
     val toggle: (Boolean, (Boolean) -> Unit) -> Unit = { value, set ->
         haptic.performHapticFeedback(if (value) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
         set(value)
@@ -100,7 +98,6 @@ fun MoreScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            // Transparent like Home's: a scrim fades in once content scrolls under it
             ScrimTopAppBar(
                 title = {
                     Text(
@@ -132,8 +129,7 @@ fun MoreScreen(
                         onEditName = { show(MoreOverlay.NAME) }
                     )
                 }
-    
-                // --- Your kitchen ---
+
                 item { SectionHeader(icon = Icons.Rounded.Kitchen, title = stringResource(R.string.settings_section_kitchen)) }
                 item {
                     SettingsListItem(
@@ -171,8 +167,7 @@ fun MoreScreen(
                         onClick = { toggle(!settings.keepScreenOn, viewModel::setKeepScreenOn) }
                     )
                 }
-    
-                // --- Appearance ---
+
                 item { SectionHeader(icon = Icons.Rounded.Palette, title = stringResource(R.string.settings_section_appearance)) }
                 item {
                     SettingsListItem(
@@ -204,8 +199,7 @@ fun MoreScreen(
                         onClick = { toggle(!settings.hapticsEnabled, viewModel::setHaptics) }
                     )
                 }
-    
-                // --- Storage ---
+
                 item { SectionHeader(icon = Icons.Rounded.Storage, title = stringResource(R.string.settings_section_storage)) }
                 item {
                     SettingsListItem(
@@ -229,8 +223,7 @@ fun MoreScreen(
                         onClick = { show(MoreOverlay.CLEAR_RECENT) }
                     )
                 }
-    
-                // --- About ---
+
                 item { SectionHeader(icon = Icons.Rounded.Info, title = stringResource(R.string.about)) }
                 aboutRows.forEachIndexed { index, row ->
                     item {
@@ -243,8 +236,7 @@ fun MoreScreen(
                         )
                     }
                 }
-    
-                // --- App ---
+
                 item { SectionHeader(icon = Icons.AutoMirrored.Rounded.ExitToApp, title = stringResource(R.string.settings_section_app)) }
                 item {
                     SettingsListItem(
@@ -257,7 +249,6 @@ fun MoreScreen(
                 }
             }
 
-            // A setting that failed to save (e.g. storage full).
             ToastMessage(
                 message = notice?.let { stringResource(it) },
                 onDismiss = viewModel::dismissNotice,

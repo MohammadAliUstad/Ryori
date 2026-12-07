@@ -9,7 +9,6 @@ import com.yugentech.ryori.theme.tokens.dimensions.CornerTokens
 import com.yugentech.ryori.theme.tokens.dimensions.ElevationTokens
 import com.yugentech.ryori.theme.tokens.dimensions.IconSizeTokens
 import com.yugentech.ryori.theme.tokens.dimensions.SpacingTokens
-import com.yugentech.ryori.theme.tokens.dimensions.StrokeTokens
 
 val LocalDesignTokens = staticCompositionLocalOf { TokensCompact }
 
@@ -37,8 +36,3 @@ val MaterialTheme.elevation: ElevationTokens
     @Composable
     @ReadOnlyComposable
     get() = LocalDesignTokens.current.elevation
-
-val MaterialTheme.strokes: StrokeTokens
-    @Composable
-    @ReadOnlyComposable
-    get() = LocalDesignTokens.current.strokeWidths

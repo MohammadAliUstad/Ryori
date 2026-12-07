@@ -5,7 +5,6 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
 object AppColorSchemes {
-
     val AlpineLightColorScheme = lightColorScheme(
         primary = Color(0xFF2C6A45),
         onPrimary = Color(0xFFFFFFFF),

@@ -167,7 +167,6 @@ Dependency Injection: Koin
 Networking:           Ktor (OkHttp engine) + Kotlinx Serialization
 Local Storage:        Room (response cache, stats, recently viewed), DataStore
 Navigation:           Navigation Compose
-Logging:              Timber
 Concurrency:          Kotlin Coroutines & Flow
 APIs:                 TheMealDB, TheCocktailDB
 Min / Target SDK:     33 / 37

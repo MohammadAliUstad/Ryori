@@ -74,12 +74,6 @@ import com.yugentech.ryori.ui.main.mainScreen.components.itemShape
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/**
- * Settings > Language: "System default" (the phone's language, named beside it) and the ten
- * languages Ryori is translated into. Each shows its own name as written in that language,
- * so anyone can find theirs whatever the app is showing now, with its name in the current
- * language under it. Picking one switches the whole app straight away.
- */
 @Composable
 fun LanguageScreen(onNavigateBack: () -> Unit) {
     val context = LocalContext.current
@@ -139,7 +133,6 @@ fun LanguageScreen(onNavigateBack: () -> Unit) {
                 .fillMaxSize()
                 .padding(top = scaffoldPadding.calculateTopPadding()),
             contentPadding = PaddingValues(
-                // Ends at the navigation bar and no further
                 bottom = navBarPadding.calculateBottomPadding(),
                 start = MaterialTheme.spacing.m + scaffoldPadding.calculateStartPadding(layoutDirection),
                 end = MaterialTheme.spacing.m + scaffoldPadding.calculateEndPadding(layoutDirection)
@@ -185,10 +178,6 @@ fun LanguageScreen(onNavigateBack: () -> Unit) {
     }
 }
 
-/**
- * One language, styled like Settings' rows (grouped shapes on the surface container). The
- * picked one takes the secondary container and a check in a filled circle ([SelectionMark]).
- */
 @Composable
 private fun LanguageRow(
     title: String,
@@ -227,8 +216,6 @@ private fun LanguageRow(
         },
         trailingContent = { SelectionMark(selected = selected, ring = ring) },
         modifier = Modifier
-            // When the app switches language, names and subtitles in another script can need
-            // more or less height; the row eases to its new size instead of jumping to it
             .animateContentSize(
                 animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow)
             )
@@ -239,20 +226,12 @@ private fun LanguageRow(
     )
 }
 
-/**
- * The radio mark at the end of a row. When a row is picked its circle springs full of the primary
- * colour (a touch past full, then settles), a soft ring ripples out from it, and the check draws
- * itself in as one stroke, short arm first. Unpicking runs it back quickly: the check retracts
- * and the circle drains. Rows that are already picked when the screen opens just show the mark.
- */
 @Composable
 private fun SelectionMark(selected: Boolean, ring: Color) {
     val colors = MaterialTheme.colorScheme
     val fill = remember { Animatable(if (selected) 1f else 0f) }
     val check = remember { Animatable(if (selected) 1f else 0f) }
     val pulse = remember { Animatable(1f) }
-    // What the mark last showed, so the first composition (and a row scrolled back into view)
-    // doesn't replay the animation
     val shown = remember { mutableStateOf(selected) }
 
     LaunchedEffect(selected) {
@@ -279,7 +258,6 @@ private fun SelectionMark(selected: Boolean, ring: Color) {
         val radius = size.minDimension / 2f
         val ringWidth = 2.dp.toPx()
 
-        // The ripple: grows past the mark and fades as it goes
         val p = pulse.value
         if (p < 1f) {
             drawCircle(
@@ -313,7 +291,6 @@ private fun SelectionMark(selected: Boolean, ring: Color) {
     }
 }
 
-/** A quiet note under the list, with an icon. */
 @Composable
 private fun FooterNote(icon: ImageVector, text: String) {
     Row(

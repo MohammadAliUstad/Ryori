@@ -32,8 +32,6 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : ComponentActivity() {
-
-    // Below Android 13, the language picked in the app (see AppLocale); from 13 the system's
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLocale.wrap(newBase))
     }
@@ -42,12 +40,8 @@ class MainActivity : ComponentActivity() {
     private val onboardingViewModel: OnboardingViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Same order as Quill: the splash screen is installed before super.onCreate.
         val splashScreen = installSplashScreen()
 
-        // Like Quill, the splash stays up for a minimum time so its animation can play. On top
-        // of that it waits for the saved theme, so the first frame already uses the right
-        // light/dark mode instead of flashing the placeholder light theme.
         val animationReady = MutableStateFlow(false)
         lifecycleScope.launch {
             delay(1000.milliseconds)
@@ -86,17 +80,13 @@ class MainActivity : ComponentActivity() {
             )
 
             RyoriTheme(themeConfiguration = themeConfiguration, hapticsEnabled = hapticsEnabled) {
-                // Outermost, so a light/dark wipe covers the whole screen.
                 ThemeRevealHost {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
                     ) {
-                        // Waits for the saved flag (the splash covers that), so the start screen is
-                        // picked once and never swaps under the user.
                         val firstRun = showOnboarding
                         if (firstRun != null) {
-                            // Fixed at first composition: finishing the intro navigates away itself.
                             val startOnOnboarding = remember { firstRun }
                             AppNavHost(
                                 navController = navController,

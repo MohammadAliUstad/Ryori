@@ -31,8 +31,6 @@ fun itemShape(index: Int, count: Int): Shape {
     }
 }
 
-// Horizontal counterpart of itemShape (same as Quill's insights row): a row of cards reads as
-// one grouped block, with large corners only on the outer edges.
 @Composable
 fun rowItemShape(index: Int, count: Int): Shape {
     val largeCorner = MaterialTheme.corners.large

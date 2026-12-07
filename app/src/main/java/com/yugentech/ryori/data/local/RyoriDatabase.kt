@@ -11,12 +11,6 @@ import androidx.room.RoomDatabase
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
-// Ryori's on-device database:
-//   api_cache       raw API responses (the disk layer behind ApiCache), so data loads instantly
-//                   and still works offline
-//   recent_recipes  recipes the user opened, for "Recently viewed" on the More screen
-//   kitchen_stats   simple named counters (recipes viewed, ingredients ticked, ...)
-//   cuisine_stats   how many recipes of each cuisine were opened, for "favourite cuisine"
 @Database(
     entities = [
         ApiCacheEntity::class,
@@ -37,8 +31,6 @@ abstract class RyoriDatabase : RoomDatabase() {
     }
 }
 
-// --- Entities ---------------------------------------------------------------------------------
-
 @Entity(tableName = "api_cache")
 data class ApiCacheEntity(
     @PrimaryKey val key: String,
@@ -48,7 +40,6 @@ data class ApiCacheEntity(
 
 @Entity(tableName = "recent_recipes")
 data class RecentRecipeEntity(
-    // "MEAL_52772" / "DRINK_11007": ids are only unique within each API.
     @PrimaryKey val key: String,
     val id: String,
     val type: String,
@@ -69,8 +60,6 @@ data class CuisineStatEntity(
     val views: Long
 )
 
-// --- DAOs -------------------------------------------------------------------------------------
-
 @Dao
 interface ApiCacheDao {
     @Query("SELECT * FROM api_cache WHERE `key` = :key")
@@ -82,7 +71,6 @@ interface ApiCacheDao {
     @Query("DELETE FROM api_cache")
     suspend fun clear()
 
-    // Approximate size of the cached text, for the Storage row on the More screen.
     @Query("SELECT COALESCE(SUM(LENGTH(body)), 0) FROM api_cache")
     fun sizeBytes(): Flow<Long>
 }
@@ -98,7 +86,6 @@ interface RecentRecipeDao {
     @Query("SELECT COUNT(*) FROM recent_recipes")
     fun count(): Flow<Int>
 
-    // Keeps the history to the newest [keep] entries.
     @Query(
         "DELETE FROM recent_recipes WHERE `key` NOT IN " +
             "(SELECT `key` FROM recent_recipes ORDER BY viewedAtMillis DESC LIMIT :keep)"

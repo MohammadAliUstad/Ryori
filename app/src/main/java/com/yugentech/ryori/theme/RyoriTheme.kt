@@ -25,7 +25,6 @@ fun RyoriTheme(
         themeConfiguration = themeConfiguration
     )
 
-    // AMOLED only applies in dark mode, so it's showing only when both hold (see SheetTheme)
     val isDark = when (themeConfiguration.themeMode) {
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true

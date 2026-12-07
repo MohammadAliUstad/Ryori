@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Machine-written translation; have a native speaker review before release. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="selected">चुना गया</string>
     <string name="version">संस्करण 1.0.0</string>
@@ -197,7 +196,6 @@
     <string name="about_terms">सेवा की शर्तें</string>
     <string name="attributions">श्रेय</string>
     <string name="about_attributions_subtitle">ओपन सोर्स और श्रेय</string>
-    <string name="about_icon_cd">जानकारी आइकन</string>
     <string name="app_description">Ryori हर भोजन को एक रोमांच बना देता है। दुनिया भर के व्यंजन खोजें, कदम-दर-कदम साथ में पकाएँ, और साथ ही एक मॉकटेल भी बना लें।</string>
     <string name="exit_title">ऐप से बाहर निकलें</string>
     <string name="exit_message">क्या आप सच में Ryori से बाहर निकलना चाहते हैं?</string>
@@ -348,7 +346,6 @@
     <string name="onboarding_cook_body">सामग्री टिक करते जाएँ, कदमों का पालन करें, और जब हाथ व्यस्त हों तब स्क्रीन चालू रखें।</string>
     <string name="onboarding_explore_title">दुनिया खोजें</string>
     <string name="onboarding_explore_body">नाम से खोजें, या श्रेणी, व्यंजन शैली या फ़्रिज में पहले से रखी सामग्री से देखें।</string>
-    <string name="theme_mode_amoled">AMOLED</string>
     <string name="onb_cocktail">कॉकटेल</string>
     <string name="onboarding_kitchen_title">आपकी रसोई सब याद रखती है</string>
     <string name="onboarding_kitchen_body">आपकी खोली गई रेसिपी पास रहती हैं, साथ में कुछ आँकड़े कि आप कैसे पकाते हैं। सब कुछ आपके डिवाइस पर सहेजा जाता है।</string>

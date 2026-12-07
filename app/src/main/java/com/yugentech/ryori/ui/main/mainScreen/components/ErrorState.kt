@@ -41,8 +41,6 @@ val AppError.icon: ImageVector
         AppError.UNKNOWN -> Icons.Rounded.ErrorOutline
     }
 
-// Full-screen error used by every screen: an icon for the kind of problem, a friendly title
-// and explanation, and a retry button.
 @Composable
 fun ErrorState(
     error: AppError,

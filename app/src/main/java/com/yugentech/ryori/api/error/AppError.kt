@@ -12,11 +12,6 @@ import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.nio.channels.UnresolvedAddressException
 
-// What went wrong, in words a user can act on. Screens never show raw exception messages
-// ("Unable to resolve host www.themealdb.com...", "HTTP 503 for ..."); every failure is mapped
-// to one of these with Throwable.toAppError().
-//   title / message -> full-screen error states
-//   short           -> one-line toasts for actions that failed on an otherwise working screen
 enum class AppError(
     @param:StringRes val title: Int,
     @param:StringRes val message: Int,
@@ -49,17 +44,13 @@ enum class AppError(
     )
 }
 
-// Thrown by the network layer for a non-2xx response.
 class HttpStatusException(val status: Int, url: String) : IOException("HTTP $status for $url")
 
-// Thrown when a lookup comes back empty (unknown id, no random pick available).
 class NotFoundException(message: String) : Exception(message)
 
 fun Throwable.toAppError(): AppError {
-    // Ktor/OkHttp often wrap the real cause, so look down the whole chain.
     val chain = generateSequence(this) { it.cause }.take(8).toList()
     return when {
-        // Timeouts first: some timeout types extend ConnectException / IOException.
         chain.any {
             it is SocketTimeoutException || it is HttpRequestTimeoutException || it is ConnectTimeoutException
         } -> AppError.TIMEOUT
@@ -68,7 +59,6 @@ fun Throwable.toAppError(): AppError {
 
         chain.any { it is HttpStatusException } -> AppError.SERVER
 
-        // A response we couldn't read is the server's problem, not the user's.
         chain.any { it is SerializationException } -> AppError.SERVER
 
         chain.any {
@@ -76,12 +66,10 @@ fun Throwable.toAppError(): AppError {
                 it is NoRouteToHostException || it is UnresolvedAddressException
         } -> AppError.OFFLINE
 
-        // Anything else on the wire (dropped connection, TLS failure on captive Wi-Fi...).
         chain.any { it is IOException } -> AppError.OFFLINE
 
         else -> AppError.UNKNOWN
     }
 }
 
-// Result helper for view models: the friendly error, or null on success.
 fun Result<*>.appErrorOrNull(): AppError? = exceptionOrNull()?.toAppError()

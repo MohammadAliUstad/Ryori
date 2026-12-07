@@ -7,9 +7,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import com.yugentech.ryori.R
 
-// Hosts avd_ryori_burger in an ImageView (Compose can't drive a multi-target AVD with keyframed
-// sets directly), same approach as Quill's AnimatedQuillIcon. The drawable rests on the fully
-// assembled burger; flipping isAnimating to true replays the build-up from the start.
 @Composable
 fun AnimatedRyoriIcon(
     isAnimating: Boolean,

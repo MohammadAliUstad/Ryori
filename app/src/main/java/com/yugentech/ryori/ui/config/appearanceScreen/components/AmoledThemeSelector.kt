@@ -57,16 +57,9 @@ import kotlin.math.sin
 
 private const val TAU = (2 * PI).toFloat()
 private const val STARS = 26
-// The turn-off easing played backwards in time, for turning on
 private val NightFallEasing = Easing { 1f - FastOutSlowInEasing.transform(1f - it) }
-// Roughly where the switch's centre sits from the card's end; the night spreads from there
 private val SWITCH_CENTRE_FROM_END = 44.dp
 
-/**
- * AMOLED black as a card that is its own preview: on, it fades to pure black outward from
- * the switch, a field of stars twinkles in behind the text and a soft glow rises along the
- * bottom. Always shown, but it only works in dark mode.
- */
 @Composable
 fun AmoledThemeSelector(
     modifier: Modifier = Modifier,
@@ -81,15 +74,11 @@ fun AmoledThemeSelector(
     val shape = RoundedCornerShape(MaterialTheme.corners.extraLarge)
     val isOn = themeConfig.isAmoledMode && isDarkThemeActive
 
-    // 0 = the usual surface, 1 = pure black night
     val night by animateFloatAsState(
         targetValue = if (isOn) 1f else 0f,
-        // Turning off sweeps the black back into the switch; turning on plays that same sweep
-        // in reverse, so both directions are one motion
         animationSpec = tween(durationMillis = 900, easing = if (isOn) NightFallEasing else FastOutSlowInEasing),
         label = "amoledNight"
     )
-    // The stars only twinkle while there's night for them to be seen in
     val twinkle = if (isOn || night > 0f) {
         rememberInfiniteTransition(label = "amoledStars").animateFloat(
             initialValue = 0f,
@@ -177,14 +166,9 @@ fun AmoledThemeSelector(
     }
 }
 
-/**
- * Pure black spreading out from the switch as [night] runs 0 → 1, with a glow along the
- * bottom and stars that show once the black has reached them, each twinkling at its own pace.
- */
 private fun DrawScope.drawNight(night: Float, twinkle: Float, glow: Color) {
     if (night <= 0f) return
     val origin = Offset(size.width - SWITCH_CENTRE_FROM_END.toPx(), size.height / 2)
-    // The far corners are on the start side, away from the switch
     val radius = hypot(origin.x, size.height / 2) * night
     drawCircle(Color.Black, radius, origin)
 
@@ -198,17 +182,14 @@ private fun DrawScope.drawNight(night: Float, twinkle: Float, glow: Color) {
 
     val edge = 16.dp.toPx()
     repeat(STARS) { i ->
-        // An evenly spread but irregular-looking scatter, the same every time
         val star = Offset(fraction(0.13f + i * 0.7548777f) * size.width, fraction(0.29f + i * 0.5698403f) * size.height)
         val shown = ((radius - (star - origin).getDistance()) / edge).coerceIn(0f, 1f)
         if (shown <= 0f) return@repeat
-        // Whole turns per loop, so the twinkle never jumps when it wraps
         val turns = 1 + i % 3
         val shine = 0.35f + 0.65f * (0.5f + 0.5f * sin((twinkle * turns + i * 0.37f) * TAU))
         val white = Color.White.copy(alpha = shown * shine)
         val r = (0.8f + (i % 4) * 0.3f).dp.toPx()
         drawCircle(white, r, star)
-        // Every few stars is a brighter sparkle
         if (i % 6 == 0) {
             val arm = r * 3.5f
             val stroke = 0.8.dp.toPx()

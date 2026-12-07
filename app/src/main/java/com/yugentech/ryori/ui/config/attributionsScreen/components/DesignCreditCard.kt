@@ -44,12 +44,6 @@ fun DesignCreditCard(modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .padding(top = MaterialTheme.spacing.s)
     ) {
-        // Bueno stands on the card's bottom edge on the leading side: the drawable is trimmed so
-        // the lowest point of the art is its bottom, and nothing pads it there. The text keeps its own
-        // column beside it, so the art never sits behind any of it. Its own black and white
-        // reads on the card in light and dark.
-        // Fills the card when the carousel stretches it to the taller card, so Bueno stays
-        // on the bottom edge
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -88,7 +82,6 @@ fun DesignCreditCard(modifier: Modifier = Modifier) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
                     )
-                    // His name on its own line, larger, as a link to his site
                     val artist = stringResource(R.string.credit_design_artist)
                     val linkColor = MaterialTheme.colorScheme.secondary
                     Text(
@@ -127,5 +120,4 @@ fun DesignCreditCard(modifier: Modifier = Modifier) {
     }
 }
 
-/** Bueno's width beside the text; its height follows from the art (about 1.35 times as tall). */
 private val IllustrationWidth = 144.dp

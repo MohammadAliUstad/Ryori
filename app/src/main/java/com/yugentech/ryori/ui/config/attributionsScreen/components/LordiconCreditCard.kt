@@ -49,8 +49,6 @@ fun LordiconCreditCard(modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .padding(top = MaterialTheme.spacing.s)
     ) {
-        // Fills the card when the carousel stretches it to the taller card; the button then
-        // sits at the bottom, with the text at the top
         Column(
             modifier = Modifier
                 .fillMaxWidth()

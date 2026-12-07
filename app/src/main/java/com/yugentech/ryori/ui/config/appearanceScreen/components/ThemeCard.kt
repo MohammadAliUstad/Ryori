@@ -53,13 +53,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yugentech.ryori.theme.tokens.corners
 
-/**
- * A colour theme as a tile in its own theme's surface colours: a round palette disc split into
- * the theme's three key colours (primary across the top, secondary and tertiary below, as
- * Android's own wallpaper colour picker shows them) beside the name, then a strip of swatches
- * along the bottom. Choosing one spins its disc a quarter turn and shows a check in its
- * top-right corner.
- */
 @Composable
 fun ThemeCard(
     name: String,
@@ -70,7 +63,6 @@ fun ThemeCard(
 ) {
     val haptic = LocalHapticFeedback.current
     val shape = RoundedCornerShape(MaterialTheme.corners.large)
-    // A quarter turn each time it's chosen, settling on a soft spring
     val spin = remember { Animatable(0f) }
     var wasSelected by remember { mutableStateOf(isSelected) }
     LaunchedEffect(isSelected) {
@@ -80,8 +72,6 @@ fun ThemeCard(
             spin.snapTo(-90f)
             spin.animateTo(0f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessLow))
         } else if (!isSelected && spin.value != 0f) {
-            // Switched away mid-turn: this effect cancelled the spin wherever it was, so finish
-            // settling it upright instead of leaving the disc tilted
             spin.animateTo(0f, spring(dampingRatio = 1f, stiffness = Spring.StiffnessMediumLow))
         }
     }
@@ -89,7 +79,6 @@ fun ThemeCard(
     Box(
         modifier = modifier
             .clip(shape)
-            // No ripple and no press scale: the screen's fade is the only feedback
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
@@ -107,7 +96,6 @@ fun ThemeCard(
             )
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
-            // The palette disc with the name beside it, so the tile stays short
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Canvas(
                     modifier = Modifier
@@ -126,7 +114,6 @@ fun ThemeCard(
                     color = scheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    // Kept clear of the corner check, so a long name ellipsizes before reaching it
                     modifier = Modifier
                         .weight(1f)
                         .padding(end = 20.dp)
@@ -134,15 +121,12 @@ fun ThemeCard(
             }
 
             Spacer(Modifier.height(10.dp))
-            // A strip of the theme's other colours along the bottom: its containers and its surface tone
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(8.dp)
                     .clip(CircleShape)
             ) {
-                // Each container is pulled part way toward its key colour, so the strip reads lively
-                // instead of muddy, most of all in dark mode where the containers are deep tones
                 listOf(
                     lerp(scheme.primaryContainer, scheme.primary, SwatchLift),
                     lerp(scheme.secondaryContainer, scheme.secondary, SwatchLift),
@@ -170,10 +154,6 @@ fun ThemeCard(
     }
 }
 
-/**
- * The corner check, on Material 3 Expressive's standard motion: it pops in on the fast spatial
- * spring with a quick fade, and leaves on the fast effects spec with no bounce.
- */
 @Composable
 private fun ThemeCheck(
     isSelected: Boolean,
@@ -205,20 +185,12 @@ private fun ThemeCheck(
     }
 }
 
-/** How long the screen fades across when a colour theme is chosen. */
 const val COLOR_THEME_FADE_MS = 250
 
-/** How far each swatch in the strip is pulled toward its key colour. */
 private const val SwatchLift = 0.35f
 
-/** The palette disc's size on a tile. */
 private val DiscSize = 44.dp
 
-/**
- * A disc split as Android's colour picker shows a palette: [top] across the upper half,
- * [bottomLeft] and [bottomRight] filling the two lower quarters, with thin gaps between them in
- * [cut], the card's own colour, so they read as cuts in light and dark alike.
- */
 private fun DrawScope.drawPaletteDisc(top: Color, bottomLeft: Color, bottomRight: Color, cut: Color) {
     val diameter = size.minDimension
     val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)

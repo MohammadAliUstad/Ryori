@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
 data class MoreUiState(
     val settings: UserSettings = UserSettings(),
@@ -25,13 +24,11 @@ data class MoreUiState(
     val cacheSizeBytes: Long = 0
 )
 
-// Backs the More tab: the chef profile, kitchen stats and every preference switch.
 class MoreViewModel(
     private val settingsRepository: SettingsRepository,
     private val kitchen: KitchenRepository,
     private val api: CachedApi
 ) : ViewModel() {
-
     val uiState: StateFlow<MoreUiState> = combine(
         settingsRepository.settings,
         kitchen.stats,
@@ -58,9 +55,7 @@ class MoreViewModel(
 
     fun clearRecent() = persist { kitchen.clearRecent() }
 
-    // Shown as a toast when saving a change fails (e.g. storage full).
     private val _notice = MutableStateFlow<Int?>(null)
-    // A string resource, shown in the app's current language
     val notice: StateFlow<Int?> = _notice.asStateFlow()
 
     fun dismissNotice() {
@@ -73,7 +68,6 @@ class MoreViewModel(
                 block()
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                Timber.w(e, "Couldn't save a change")
                 _notice.value = R.string.settings_save_failed
             }
         }

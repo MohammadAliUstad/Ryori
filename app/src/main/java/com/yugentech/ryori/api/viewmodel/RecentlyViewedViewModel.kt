@@ -12,8 +12,6 @@ import kotlinx.coroutines.launch
 class RecentlyViewedViewModel(
     private val kitchen: KitchenRepository
 ) : ViewModel() {
-
-    // null until the first read from Room, so the screen can tell "loading" from "empty".
     val recipes: StateFlow<List<RecipeSummary>?> = kitchen.recentRecipes()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

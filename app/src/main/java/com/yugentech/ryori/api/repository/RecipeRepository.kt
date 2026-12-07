@@ -8,17 +8,11 @@ import com.yugentech.ryori.api.model.domain.RecipeFilter
 import com.yugentech.ryori.api.model.domain.RecipeSummary
 import com.yugentech.ryori.api.model.domain.RecipeType
 
-// Meals (TheMealDB) and non-alcoholic drinks (TheCocktailDB) behind one interface, for the
-// Explore, recipe list and recipe details screens.
 interface RecipeRepository {
     suspend fun getCategories(): Result<List<Category>>
 
-    // [onProgress] gets the cuisines found so far while a slow (cold cache) load is still
-    // checking the rest, in batches, so they can be shown as they come. Each call extends the last.
     suspend fun getAreas(onProgress: (List<Area>) -> Unit = {}): Result<List<Area>>
 
-    // One cuisine that has recipes, with up to [limit] of them, for Home's spotlight row.
-    // Cheap: tries [preferred] then a few random cuisines instead of checking all of them.
     suspend fun getCuisineSpotlight(
         limit: Int,
         preferred: List<String> = emptyList()

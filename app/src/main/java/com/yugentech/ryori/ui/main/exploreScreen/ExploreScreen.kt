@@ -44,7 +44,6 @@ import androidx.compose.material.icons.rounded.LocalCafe
 import androidx.compose.material.icons.rounded.RestaurantMenu
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Restaurant
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SortByAlpha
@@ -56,13 +55,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -103,7 +97,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -140,9 +133,6 @@ import com.yugentech.ryori.ui.main.mainScreen.components.rowItemShape
 import org.koin.androidx.compose.koinViewModel
 import androidx.compose.foundation.lazy.grid.items as gridItems
 
-// Same setup as Quill's Discover screen: the content scrolls under a floating, frosted
-// SearchBar (Haze blur + outline) that expands into full-screen search, with a surface
-// gradient fading in behind it as the content scrolls up.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ExploreScreen(
@@ -182,12 +172,7 @@ fun ExploreScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surface)
     ) {
-        // --- The scrolling content (the haze source the search bar blurs) ---
         AnimatedContent(
-            // The sections are on screen from the first frame, with skeletons standing in for
-            // anything still loading. Only a load that brings back nothing swaps to the error
-            // screen. Paired with the error so the error screen keeps its message while it fades
-            // out after "Try again" (the view model clears the error straight away).
             targetState = (if (uiState.error != null) ExploreMode.Error else ExploreMode.Browse) to uiState.error,
             transitionSpec = { fadeIn() togetherWith fadeOut() },
             label = "ExploreMode"
@@ -213,7 +198,6 @@ fun ExploreScreen(
             }
         }
 
-        // --- The search bar area ---
         Box(
             modifier = Modifier
                 .align(Alignment.TopCenter)
@@ -315,8 +299,6 @@ fun ExploreScreen(
             }
         }
 
-        // Problems that don't take over the screen: a failed surprise, or sections that
-        // couldn't load. Sits just under the search bar.
         ToastMessage(
             message = uiState.notice?.short?.let { stringResource(it) },
             onDismiss = viewModel::dismissNotice,
@@ -330,10 +312,6 @@ fun ExploreScreen(
 
 private enum class ExploreMode { Error, Browse }
 
-// --- Search -----------------------------------------------------------------------------------
-
-// What the expanded search shows. Whatever is on screen fades out before the next one fades in,
-// so old recipes never linger under the spinner, a state, or the new results.
 private sealed interface SearchView {
     data object Prompt : SearchView
     data object Loading : SearchView
@@ -345,10 +323,8 @@ private sealed interface SearchView {
 private fun ExploreUiState.searchView(): SearchView {
     val error = searchError
     return when {
-        // Blank, like empty: the view model doesn't search spaces
         query.isBlank() -> SearchView.Prompt
         isSearching -> SearchView.Loading
-        // Offline or server trouble: say so rather than "No recipes found".
         error != null -> SearchView.Failed(error)
         searchResults.isEmpty() -> SearchView.NoResults
         else -> SearchView.Results(searchResults)
@@ -385,8 +361,6 @@ private fun SearchContent(
                 message = stringResource(R.string.explore_prompt_body)
             )
 
-            // In the icon's spot, with blank text keeping the layout the same height, so the
-            // spinner sits exactly where the prompt's and no results' icons do.
             SearchView.Loading -> SearchStateLayout(
                 icon = { CircularWavyProgressIndicator() },
                 title = "",
@@ -431,10 +405,6 @@ private fun StateIcon(icon: ImageVector) {
     )
 }
 
-// The one layout for the expanded search's states (the prompt before anything is typed, as in
-// Quill's Gutenberg search, no results, and loading), so they sit at the same spot: a 64dp
-// icon, a title and a two-line message, a little above centre. On appearing, the icon settles in from a
-// little smaller and the text rises a few dp just behind it.
 @Composable
 private fun SearchStateLayout(title: String, message: String, icon: @Composable () -> Unit) {
     val iconIn = remember { Animatable(0f) }
@@ -495,8 +465,6 @@ private fun SearchStateLayout(title: String, message: String, icon: @Composable 
     }
 }
 
-// --- Browse -----------------------------------------------------------------------------------
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BrowseSections(
@@ -509,23 +477,14 @@ private fun BrowseSections(
     modifier: Modifier = Modifier
 ) {
     val horizontalPadding = PaddingValues(horizontal = MaterialTheme.spacing.m)
-    // One pulse for every skeleton, so they all breathe together.
-    // Outside the LazyColumn, so it outlives the cuisines item scrolling off screen. It starts at
-    // the cuisines already loaded: coming back to the tab, those are shown as they are, and only
-    // a batch that arrives while you're here pops in.
     val cuisinesShown = remember { ShownCount(uiState.areas.size) }
 
-    // What needs no network (the surprise cards, the drink categories, A-Z) shows straight away.
-    // Each loaded section shows a skeleton the size of its content until its data is in, then
-    // fades to it; a section whose request failed is left out (the toast says why).
     LazyColumn(
         state = listState,
         contentPadding = contentPadding,
         modifier = modifier.fillMaxSize()
     ) {
         item {
-            // The cards keep their icons while a surprise is fetched (it only takes a moment): the
-            // screen just navigates once it's found, and ExploreViewModel ignores repeat taps
             SurpriseRow(
                 onSurprise = onSurprise,
                 modifier = Modifier.padding(horizontalPadding)
@@ -558,9 +517,6 @@ private fun BrowseSections(
         if (uiState.areasLoading || uiState.areas.isNotEmpty()) {
             item { SectionHeader(icon = Icons.Rounded.Public, title = stringResource(R.string.explore_cuisines)) }
             item {
-                // Cuisines come in batches on a cold cache: the skeleton only stands in until the
-                // first batch is found, then each new batch fades in at the end, with a few
-                // skeleton pills after them until the last check is in.
                 SectionCrossfade(
                     loading = uiState.areasLoading && uiState.areas.isEmpty(),
                     label = "cuisines"
@@ -576,8 +532,6 @@ private fun BrowseSections(
                         if (showPlaceholder) {
                             cuisinePlaceholderWidths.forEach { width -> PillPlaceholder(width = width) }
                         } else {
-                            // Chips past the ones already shown are the new batch; they pop in one
-                            // after another. Chips shown before (e.g. scrolled back into view) don't.
                             val firstNew = cuisinesShown.count
                             SideEffect { cuisinesShown.count = uiState.areas.size }
                             uiState.areas.forEachIndexed { index, area ->
@@ -625,7 +579,6 @@ private fun BrowseSections(
             }
         }
 
-        // The drink categories are fixed, so they show straight away; only the drinks row loads.
         item { SectionHeader(icon = Icons.Rounded.LocalCafe, title = stringResource(R.string.list_title_drinks)) }
         item {
             LazyRow(
@@ -679,7 +632,6 @@ private fun BrowseSections(
     }
 }
 
-// Two grouped cards (primary / tertiary): Quill's glance-card treatment laid out as a row.
 @Composable
 private fun SurpriseRow(
     onSurprise: (RecipeType) -> Unit,
@@ -822,8 +774,6 @@ private fun FilterPill(label: String, onClick: () -> Unit) {
 private fun IngredientBubble(ingredient: IngredientInfo, onClick: () -> Unit) {
     val haptic = LocalHapticFeedback.current
 
-    // The tap area is rounded, so its content is inset from the edges: without the inner
-    // padding the rounded corners clipped the ends of longer ingredient names.
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
@@ -900,12 +850,8 @@ private fun LetterButton(letter: Char, onClick: () -> Unit) {
     }
 }
 
-// --- Loading skeletons ------------------------------------------------------------------------
-
-// How long a skeleton takes to fade into its loaded content (the same as Home's).
 private const val EXPLORE_REVEAL_MILLIS = 400
 
-// Fades a section from its skeleton (content(true)) to its loaded content (content(false)).
 @Composable
 private fun SectionCrossfade(
     loading: Boolean,
@@ -919,13 +865,8 @@ private fun SectionCrossfade(
     ) { showPlaceholder -> content(showPlaceholder) }
 }
 
-// How many cuisine chips have been shown, to tell a newly arrived batch from the rest. A plain
-// holder rather than state: it's only read to pick the starting animation, never to redraw.
 private class ShownCount(var count: Int = 0)
 
-// Fades and springs its content up from slightly smaller after [delayMillis], e.g. a cuisine
-// chip that just arrived. It takes its full space from the start, so the row doesn't reflow
-// as it appears.
 @Composable
 private fun PopIn(animate: Boolean, delayMillis: Int, content: @Composable () -> Unit) {
     val progress = remember { Animatable(if (animate) 0f else 1f) }
@@ -938,7 +879,6 @@ private fun PopIn(animate: Boolean, delayMillis: Int, content: @Composable () ->
     }
     Box(
         modifier = Modifier.graphicsLayer {
-            // The expressive spring overshoots a little: a bounce on the scale, none on the alpha.
             alpha = progress.value.coerceIn(0f, 1f)
             val scale = 0.8f + 0.2f * progress.value
             scaleX = scale
@@ -947,8 +887,6 @@ private fun PopIn(animate: Boolean, delayMillis: Int, content: @Composable () ->
     ) { content() }
 }
 
-// Same as the categories LazyRow: CategoryTile's 128dp card, its padding, the 1.3 image and one
-// line of label, with the row's spacing. Not scrollable while loading.
 @Composable
 private fun CategoryRowPlaceholder(contentPadding: PaddingValues) {
     LazyRow(
@@ -975,7 +913,6 @@ private fun CategoryRowPlaceholder(contentPadding: PaddingValues) {
                             .clip(RoundedCornerShape(MaterialTheme.corners.medium))
                             .loadingPulse()
                     )
-                    // An empty Text in the label's style takes exactly one label line of height.
                     Text(
                         text = "",
                         style = MaterialTheme.typography.labelLarge,
@@ -992,9 +929,6 @@ private fun CategoryRowPlaceholder(contentPadding: PaddingValues) {
     }
 }
 
-// The same height as a CuisineChip (one labelLarge line plus its 8dp top and bottom padding), at
-// a given width. The line holds an invisible flag: the emoji makes a chip's line taller than
-// plain (or empty) text, which left the skeletons sitting higher than the chips beside them.
 @Composable
 private fun PillPlaceholder(width: Dp) {
     Text(
@@ -1010,8 +944,6 @@ private fun PillPlaceholder(width: Dp) {
     )
 }
 
-// Same as the ingredients LazyRow: IngredientBubble's 84dp column, 68dp circle and one line of
-// label, with the row's spacing.
 @Composable
 private fun IngredientRowPlaceholder(contentPadding: PaddingValues) {
     LazyRow(
@@ -1046,21 +978,14 @@ private fun IngredientRowPlaceholder(contentPadding: PaddingValues) {
     }
 }
 
-// Enough tiles and bubbles to fill the row's width on any phone.
 private const val CATEGORY_PLACEHOLDER_COUNT = 5
 private const val INGREDIENT_PLACEHOLDER_COUNT = 6
 
-// Pill widths for the cuisines skeleton (text width, inside the pill's padding), mixed like
-// real cuisine names. The real list is longer, so the section grows a little once it's in.
 private val cuisinePlaceholderWidths = listOf(72, 96, 64, 88, 104, 76, 92, 60, 84, 100, 68, 80).map { it.dp }
 
-// Skeleton pills after the cuisines found so far, while the rest are still being checked.
 private const val CUISINE_TRAILING_PLACEHOLDER_COUNT = 3
 
-// Any cuisine with a flag, measured by the skeleton pills to match the chips' height.
 private const val PLACEHOLDER_FLAG_AREA = "Italian"
 
-// The gap between chips of a new batch popping in, capped so a whole list landing at once
-// (a warm cache) still finishes quickly.
 private const val CUISINE_STAGGER_MILLIS = 35
 private const val CUISINE_STAGGER_MAX_STEPS = 10

@@ -40,18 +40,12 @@ import com.yugentech.ryori.api.model.domain.RecipeType
 import com.yugentech.ryori.theme.tokens.corners
 import com.yugentech.ryori.theme.tokens.spacing
 
-// Width of cards in horizontal rows.
 val RecipeRowCardWidth: Dp = 150.dp
 
 @Composable
 private fun recipeTitleStyle(): TextStyle =
     MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold)
 
-// Square photo + name card used by every recipe row and grid. Drinks get a small cup badge so
-// mixed search results are easy to tell apart.
-//
-// titleLines is both the reserved and the maximum line count for the name, so every card is the
-// same height: 2 for grids (the default), 1 for RecipeCardRow.
 @Composable
 fun RecipeCard(
     recipe: RecipeSummary,
@@ -61,8 +55,6 @@ fun RecipeCard(
 ) {
     val haptic = LocalHapticFeedback.current
 
-    // Only the photo is clipped to the rounded shape. Clipping the whole card would also cut
-    // the corners off the name text underneath it.
     Column(
         modifier = modifier.clickable {
             haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
@@ -116,8 +108,6 @@ fun RecipeCard(
     }
 }
 
-// Horizontal row of RecipeCards. Names are kept to one line (ellipsized) so every card is the
-// same height and the row never grows while scrolling.
 @Composable
 fun RecipeCardRow(
     recipes: List<RecipeSummary>,
@@ -145,8 +135,6 @@ fun RecipeCardRow(
     }
 }
 
-// Loading placeholder for RecipeCardRow: same card width, square photo, spacing and title
-// height (one line), so swapping in the real row doesn't move anything on screen.
 @Composable
 fun RecipeCardRowPlaceholder(
     contentPadding: PaddingValues,
@@ -168,7 +156,6 @@ fun RecipeCardRowPlaceholder(
                         .clip(RoundedCornerShape(MaterialTheme.corners.large))
                         .loadingPulse()
                 )
-                // An empty Text with the card title's style takes exactly the height the name will.
                 Text(
                     text = "",
                     style = recipeTitleStyle(),

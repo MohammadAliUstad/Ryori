@@ -16,8 +16,6 @@ fun AppNavHost(
     shouldNavigateToHome: Boolean = false,
     onNavigatedToHome: () -> Unit = {}
 ) {
-    // Sessions' Material 3 motion: shared axis X for opening and going back, fade through between
-    // sections (onboarding and the app)
     val transitions = rememberNavTransitions()
 
     NavHost(

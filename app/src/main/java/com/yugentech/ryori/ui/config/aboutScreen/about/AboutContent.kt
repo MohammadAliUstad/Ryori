@@ -16,9 +16,7 @@ import androidx.compose.material.icons.filled.StarRate
 import androidx.core.net.toUri
 import com.yugentech.ryori.utils.AppConstants
 
-// The rows of the About screen, grouped the same way as Quill's.
 object AboutContent {
-
     fun getSupportItems(
         context: Context,
         onMoreAppsClick: () -> Unit
@@ -58,7 +56,6 @@ object AboutContent {
                 subtitle = R.string.about_rate_subtitle,
                 icon = Icons.Default.StarRate,
                 onClick = {
-                    // Play Store app if installed, otherwise the store's web page.
                     val opened = context.open(Intent(Intent.ACTION_VIEW, AppConstants.MARKET_URL.toUri()))
                     if (!opened) context.open(Intent(Intent.ACTION_VIEW, AppConstants.PLAY_STORE_URL.toUri()))
                 }
@@ -104,7 +101,6 @@ object AboutContent {
         )
     }
 
-    // Starting an activity throws if nothing can handle the intent (e.g. no email app).
     private fun Context.open(intent: Intent): Boolean =
         runCatching { startActivity(intent) }.isSuccess
 }

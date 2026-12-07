@@ -7,10 +7,7 @@ import com.yugentech.ryori.api.model.remote.RemoteCategories
 import com.yugentech.ryori.api.model.remote.RemoteIngredients
 import com.yugentech.ryori.api.model.remote.RemoteMeals
 
-// TheMealDB (free test key "1"). https://www.themealdb.com/api.php
-// Every call goes through CachedApi with a TTL suited to how often that data changes.
 class FoodService(private val api: CachedApi) {
-
     companion object {
         private const val BASE_URL = "https://www.themealdb.com/api/json/v1/1/"
     }

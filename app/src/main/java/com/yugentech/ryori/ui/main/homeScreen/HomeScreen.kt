@@ -133,14 +133,11 @@ fun HomeScreen(
             if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else 10000
         }
     }
-    // The featured recipe currently on screen in the carousel.
     var parallaxImage by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            // Transparent over the blurred parallax photo; a scrim fades in once content scrolls
-            // under it. The same bar as Settings here and Sessions' main pages
             ScrimTopAppBar(
                 title = {
                     Text(
@@ -160,7 +157,6 @@ fun HomeScreen(
         )
 
         Box(modifier = Modifier.fillMaxSize()) {
-            // Drawn from the very top (under the transparent bar) so the photo shows behind it.
             AnimatedVisibility(
                 visible = !uiState.isLoading && parallaxImage != null,
                 enter = fadeIn(tween(HOME_REVEAL_MILLIS)),
@@ -173,12 +169,7 @@ fun HomeScreen(
                 )
             }
 
-            // The real layout is on screen from the first frame, with placeholders standing in
-            // for anything still loading. Only a load that brings back nothing swaps to the
-            // error screen.
             AnimatedContent(
-                // The target carries the error itself, so the error screen keeps its message while
-                // it fades out after "Try again" (the view model clears the error straight away).
                 targetState = if (!uiState.isLoading && uiState.featured.isEmpty()) {
                     uiState.error ?: AppError.UNKNOWN
                 } else {
@@ -206,8 +197,6 @@ fun HomeScreen(
                 }
             }
 
-            // Problems that don't take over the screen: a failed shuffle or surprise, or rows
-            // that couldn't load.
             ToastMessage(
                 message = uiState.notice?.short?.let { stringResource(it) },
                 onDismiss = viewModel::dismissNotice,
@@ -235,24 +224,17 @@ private fun HomeContent(
     val loading = uiState.isLoading
     val haptic = LocalHapticFeedback.current
 
-    // While loading, every section shows its real header straight away and a placeholder the
-    // exact size of its content, so nothing moves when the data arrives. Each placeholder
-    // crossfades into its content rather than snapping.
     LazyColumn(
         state = listState,
         contentPadding = contentPadding,
         modifier = Modifier.fillMaxSize()
     ) {
-        // Greeting + featured carousel are one list item on purpose (same as Quill's Discover
-        // hero): the parallax backdrop fades using the first item's scroll offset, so the first
-        // item has to be taller than the backdrop or the photo cuts out as soon as it scrolls by.
         item(key = "hero") {
             Column {
                 Greeting()
                 HomeSectionHeader(
                     icon = Icons.Rounded.Star,
                     title = stringResource(R.string.home_featured_today),
-                    // A little closer to the line above than the other sections are to theirs
                     topPadding = MaterialTheme.spacing.m,
                     action = {
                         IconButton(
@@ -263,7 +245,6 @@ private fun HomeContent(
                             enabled = !loading && !uiState.isRefreshingFeatured
                         ) {
                             if (uiState.isRefreshingFeatured) {
-                                // Thinner stroke than the default so the wave still reads at this small size
                                 val wavyStroke = Stroke(width = with(LocalDensity.current) { 2.dp.toPx() }, cap = StrokeCap.Round)
                                 CircularWavyProgressIndicator(
                                     stroke = wavyStroke,
@@ -290,10 +271,7 @@ private fun HomeContent(
             }
         }
 
-        // Quick picks need no data, so they're usable while everything else loads.
         item(key = "quick_picks") {
-            // Surprise me keeps its icon while it fetches (it only takes a moment): the screen just
-            // navigates once the recipe is found, and HomeViewModel ignores repeat taps meanwhile
             QuickPicks(
                 onSurprise = onSurprise,
                 onBrowse = onBrowse,
@@ -305,8 +283,6 @@ private fun HomeContent(
             )
         }
 
-        // The cuisine and category of the day are picked at random, so their names only
-        // arrive with the data; until then the headers show a general title.
         if (loading || uiState.cuisineSpotlight != null) {
             val area = uiState.cuisineSpotlight
             item(key = "cuisine_header") {
@@ -378,7 +354,6 @@ private fun HomeContent(
             item(key = "categories_header") {
                 HomeSectionHeader(icon = Icons.Rounded.Category, title = stringResource(R.string.home_browse_by_category))
             }
-            // Same 3-wide rows either way; while loading, placeholder tiles fill them.
             val rows: List<List<Category?>> = if (loading) {
                 List(CATEGORY_PLACEHOLDER_ROWS) { List(3) { null } }
             } else {
@@ -389,7 +364,6 @@ private fun HomeContent(
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s),
                         modifier = Modifier
-                            // Rows beyond the placeholder ones fade in instead of popping.
                             .animateItem(
                                 fadeInSpec = tween(HOME_REVEAL_MILLIS),
                                 placementSpec = null,
@@ -416,7 +390,6 @@ private fun HomeContent(
                                 }
                             }
                         }
-                        // Keep tiles the same width on a short last row.
                         repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
@@ -425,14 +398,10 @@ private fun HomeContent(
     }
 }
 
-// Rows of placeholder category tiles shown while loading.
 private const val CATEGORY_PLACEHOLDER_ROWS = 3
 
-// How long a skeleton takes to fade into its loaded content.
 private const val HOME_REVEAL_MILLIS = 400
 
-// Fades a section from its placeholder (content(true)) to its loaded content (content(false)).
-// Both are the same size, so the crossfade never moves anything around it.
 @Composable
 private fun LoadingCrossfade(
     loading: Boolean,
@@ -446,11 +415,8 @@ private fun LoadingCrossfade(
     ) { showPlaceholder -> content(showPlaceholder) }
 }
 
-// --- Greeting & headers -----------------------------------------------------------------------
-
 @Composable
 private fun Greeting() {
-    // The greeting and the line under it change with the time of day.
     val (greetingRes, promptRes) = remember {
         when (LocalTime.now().hour) {
             in 5..11 -> R.string.greeting_morning to R.string.greeting_morning_prompt
@@ -482,8 +448,6 @@ private fun Greeting() {
     }
 }
 
-// Same look as SectionHeader (icon + bold primary title, 16dp top / 8dp bottom), plus an
-// optional trailing action like "See all".
 @Composable
 private fun HomeSectionHeader(
     icon: ImageVector,
@@ -511,7 +475,6 @@ private fun HomeSectionHeader(
             modifier = Modifier.size(20.dp)
         )
         Spacer(Modifier.width(MaterialTheme.spacing.sm))
-        // Fades through when a loading title ("Taste of the world") becomes the real one.
         AnimatedContent(
             targetState = title,
             transitionSpec = { fadeThrough() },
@@ -533,11 +496,8 @@ private fun HomeSectionHeader(
 
 @Composable
 private fun SeeAllButton(enabled: Boolean = true, onClick: () -> Unit) {
-    // Shown (disabled) while loading so the header keeps the same height.
     TextButton(onClick = onClick, enabled = enabled) { Text(stringResource(R.string.see_all)) }
 }
-
-// --- Featured carousel ------------------------------------------------------------------------
 
 @Composable
 private fun FeaturedCarousel(
@@ -546,14 +506,9 @@ private fun FeaturedCarousel(
     onCurrentImageChange: (String?) -> Unit
 ) {
     val context = LocalContext.current
-    // The set on screen. A shuffle's new set only replaces it once its first photos are
-    // downloaded, then crossfades in, so the old cards fade out instead of snapping to empty
-    // cards that fill in one by one.
     var shown by remember { mutableStateOf(recipes) }
     LaunchedEffect(recipes) {
         if (recipes == shown) return@LaunchedEffect
-        // Only the first two pages are visible at once. Capped so a slow connection still
-        // swaps (the photos then fade in as they arrive).
         withTimeoutOrNull(FEATURED_PRELOAD_TIMEOUT_MILLIS) {
             recipes.take(2).map { recipe ->
                 async { context.imageLoader.execute(ImageRequest.Builder(context).data(recipe.image).build()) }
@@ -571,7 +526,6 @@ private fun FeaturedCarousel(
     }
 }
 
-// How long a shuffle waits for the new photos before swapping anyway.
 private const val FEATURED_PRELOAD_TIMEOUT_MILLIS = 3_000L
 
 @Composable
@@ -582,9 +536,6 @@ private fun FeaturedPager(
 ) {
     val pagerState = rememberPagerState(pageCount = { recipes.size })
 
-    // Drives the blurred parallax photo behind the top of the screen. Uses the page the carousel
-    // is heading to, so the photo starts changing as soon as the card is let go; the background
-    // waits a moment before switching, so pages passed in a fast swipe are skipped.
     LaunchedEffect(pagerState.targetPage, recipes) {
         onCurrentImageChange(recipes.getOrNull(pagerState.targetPage)?.image)
     }
@@ -603,9 +554,6 @@ private fun FeaturedPager(
     }
 }
 
-// Quill's Discover page indicator, exactly: 8dp dots 6dp apart, start-aligned 16dp in and 16dp
-// under the cards. The current page's dot stretches to 24dp on a bouncy spring and fades to the
-// primary colour; the others are outlineVariant.
 @Composable
 private fun PageDots(count: Int, selected: Int) {
     Row(
@@ -719,9 +667,6 @@ private fun OverlayPill(text: String) {
     }
 }
 
-// --- Quick picks ------------------------------------------------------------------------------
-
-// Three grouped shortcut cards, Quill's glance-card treatment.
 @Composable
 private fun QuickPicks(
     onSurprise: () -> Unit,
@@ -803,8 +748,6 @@ private fun QuickPickCard(
     }
 }
 
-// --- Rows & tiles -----------------------------------------------------------------------------
-
 @Composable
 private fun CategoryTile(category: Category, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val haptic = LocalHapticFeedback.current
@@ -844,11 +787,6 @@ private fun CategoryTile(category: Category, onClick: () -> Unit, modifier: Modi
     }
 }
 
-// --- Loading & error --------------------------------------------------------------------------
-
-// Same size as FeaturedCarousel: a card the width of one pager page (screen minus the pager's
-// side padding) at the card's 0.9 aspect ratio, then the page dots underneath. Only the card
-// pulses; the dots are drawn as the real indicator.
 @Composable
 private fun FeaturedCarouselPlaceholder() {
     Column {
@@ -860,16 +798,12 @@ private fun FeaturedCarouselPlaceholder() {
                 .clip(RoundedCornerShape(MaterialTheme.corners.extraLarge))
                 .loadingPulse()
         )
-        // The real page indicator, not a skeleton: FeaturedPager's own dots on its first page, so
-        // it already looks loaded and doesn't change when the cards arrive
         PageDots(count = FEATURED_PLACEHOLDER_DOTS, selected = 0)
     }
 }
 
-// The featured carousel shows 5 recipes (HomeViewModel's getRandomMeals(count = 5)).
 private const val FEATURED_PLACEHOLDER_DOTS = 5
 
-// Same layout as CategoryTile: the card, its padding, the 1.3 image and one line of label.
 @Composable
 private fun CategoryTilePlaceholder(modifier: Modifier = Modifier) {
     Card(
@@ -890,7 +824,6 @@ private fun CategoryTilePlaceholder(modifier: Modifier = Modifier) {
                     .clip(RoundedCornerShape(MaterialTheme.corners.medium))
                     .loadingPulse()
             )
-            // An empty Text in the label's style takes exactly one label line of height.
             Text(
                 text = "",
                 style = MaterialTheme.typography.labelLarge,

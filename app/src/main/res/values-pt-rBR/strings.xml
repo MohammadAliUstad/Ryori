@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Machine-written translation; have a native speaker review before release. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="selected">Selecionado</string>
     <string name="version">Versão 1.0.0</string>
@@ -201,7 +200,6 @@ aparecerão aqui.</string>
     <string name="about_terms">Termos de serviço</string>
     <string name="attributions">Atribuições</string>
     <string name="about_attributions_subtitle">Código aberto e créditos</string>
-    <string name="about_icon_cd">Ícone de informações</string>
     <string name="app_description">O Ryori faz de cada refeição uma aventura. Descubra pratos do mundo todo, cozinhe passo a passo e prepare um mocktail enquanto isso.</string>
     <string name="exit_title">Sair do app</string>
     <string name="exit_message">Tem certeza de que quer sair do Ryori?</string>
@@ -352,7 +350,6 @@ aparecerão aqui.</string>
     <string name="onboarding_cook_body">Marque os ingredientes conforme avança, siga os passos e mantenha a tela ligada enquanto suas mãos estão ocupadas.</string>
     <string name="onboarding_explore_title">Explore o mundo</string>
     <string name="onboarding_explore_body">Busque pelo nome ou explore por categoria, culinária ou pelos ingredientes que já estão na sua geladeira.</string>
-    <string name="theme_mode_amoled">AMOLED</string>
     <string name="onb_cocktail">Coquetel</string>
     <string name="onboarding_kitchen_title">Sua cozinha lembra</string>
     <string name="onboarding_kitchen_body">As receitas que você abre ficam à mão, com algumas estatísticas de como você cozinha. Tudo guardado no seu aparelho.</string>

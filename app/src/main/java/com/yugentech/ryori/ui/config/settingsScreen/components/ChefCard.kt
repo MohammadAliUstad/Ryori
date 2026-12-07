@@ -37,7 +37,6 @@ import com.yugentech.ryori.theme.tokens.spacing
 import com.yugentech.ryori.ui.main.mainScreen.components.rowItemShape
 import java.util.Locale
 
-// Top of the More tab: who's cooking, their "rank", and a few stats from how they use the app.
 @Composable
 fun ChefCard(
     chefName: String,
@@ -133,7 +132,6 @@ private fun StatTile(
     index: Int,
     modifier: Modifier = Modifier
 ) {
-    // Bottom corners match the card above: large on the outside of the row, small inside.
     val shape = when (index) {
         0 -> RoundedCornerShape(
             topStart = MaterialTheme.corners.small,
@@ -173,15 +171,12 @@ private fun StatTile(
             text = label,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            // No minLines: a one-line label would otherwise leave an empty line under it and
-            // push the tile's content off centre. The tile's fixed height keeps the row even.
             maxLines = 2,
             textAlign = TextAlign.Center
         )
     }
 }
 
-// A playful title that grows with the number of recipes opened.
 @StringRes
 private fun chefRank(recipesViewed: Long): Int = when {
     recipesViewed >= 100 -> R.string.chef_rank_master

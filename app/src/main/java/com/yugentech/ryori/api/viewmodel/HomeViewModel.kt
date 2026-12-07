@@ -24,7 +24,6 @@ import kotlinx.coroutines.launch
 data class HomeUiState(
     val isLoading: Boolean = true,
     val error: AppError? = null,
-    // One-off problem shown as a toast: a failed shuffle or surprise, or rows that couldn't load.
     val notice: AppError? = null,
     val featured: List<Recipe> = emptyList(),
     val isRefreshingFeatured: Boolean = false,
@@ -41,24 +40,18 @@ class HomeViewModel(
     private val repository: RecipeRepository,
     settings: SettingsRepository
 ) : ViewModel() {
-
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
-    // Categories picked for the "category of the day" row: broad, photogenic ones that
-    // always have plenty of recipes.
     private val spotlightCategories = listOf(
         "Chicken", "Seafood", "Pasta", "Vegetarian", "Dessert", "Beef", "Breakfast", "Lamb"
     )
 
     init {
         load()
-        // Vegetarian mode changes what every row may show, so start over when it flips.
         viewModelScope.launch { settings.vegetarianMode.drop(1).collect { load() } }
     }
 
-    // A reload (retry, vegetarian mode flip) replaces the one in flight, so rows from the old
-    // load can't land on top of the new one.
     private var loadJob: Job? = null
 
     fun load() {
@@ -66,12 +59,8 @@ class HomeViewModel(
         loadJob = viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null, notice = null) }
 
-            // Each part lands on screen as soon as it's ready, so the hero carousel isn't held up
-            // by the slower rows below it.
             val featured = async {
                 repository.getRandomMeals(count = 5).also { result ->
-                    // The hero carousel is the heart of the screen, so only its failure counts
-                    // as a screen error. Other rows just hide, with a toast saying why.
                     _uiState.update {
                         it.copy(
                             isLoading = false,
@@ -92,7 +81,6 @@ class HomeViewModel(
                 }
             }
             val cuisine = async {
-                // The featured meals' cuisines certainly have recipes, so try those first.
                 val preferred = featured.await().getOrNull().orEmpty().mapNotNull { it.area }
                 val result = repository.getCuisineSpotlight(limit = 10, preferred = preferred)
                 val (name, recipes) = result.getOrNull() ?: (null to emptyList())
@@ -100,7 +88,6 @@ class HomeViewModel(
                 result.appErrorOrNull()
             }
             val category = async {
-                // Only categories the repository still offers (vegetarian mode hides the meat ones).
                 val available = categories.await().getOrNull().orEmpty().mapTo(HashSet()) { it.name }
                 val name = spotlightCategories.filter { it in available }.randomOrNull()
                     ?: return@async null
@@ -124,7 +111,6 @@ class HomeViewModel(
         }
     }
 
-    // Fresh set of featured recipes without reloading the rest of the screen.
     fun refreshFeatured() {
         if (_uiState.value.isRefreshingFeatured) return
         viewModelScope.launch {

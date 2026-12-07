@@ -196,7 +196,6 @@ will appear here.</string>
     <string name="about_terms">Terms of Service</string>
     <string name="attributions">Attributions</string>
     <string name="about_attributions_subtitle">Open source &amp; credits</string>
-    <string name="about_icon_cd">About Icon</string>
     <string name="app_description">Ryori makes every meal feel like an adventure. Discover dishes from around the world, cook along step by step, and pour a mocktail while you\'re at it.</string>
     <string name="exit_title">Exit App</string>
     <string name="exit_message">Are you sure you want to exit Ryori?</string>
@@ -350,7 +349,6 @@ will appear here.</string>
     <string name="onboarding_cook_body">Tick off ingredients as you go, follow the steps, and keep the screen awake while your hands are busy.</string>
     <string name="onboarding_explore_title">Explore the world</string>
     <string name="onboarding_explore_body">Search by name, or browse by category, cuisine, or the ingredients already in your fridge.</string>
-    <string name="theme_mode_amoled">AMOLED</string>
     <string name="onb_cocktail">Cocktail</string>
     <string name="onboarding_kitchen_title">Your kitchen remembers</string>
     <string name="onboarding_kitchen_body">Recipes you open stay close at hand, with a few stats on how you cook. All kept on your device.</string>

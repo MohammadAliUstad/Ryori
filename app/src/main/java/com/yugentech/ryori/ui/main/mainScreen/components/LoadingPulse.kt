@@ -21,21 +21,10 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.cos
 
-// Ported from Quill's Discover screen (ui/tabs/discoverScreen/components/LoadingPulse.kt).
-
-/** One full breath of a placeholder: from its resting tone to its brightest and back. */
 private const val PULSE_MS = 1600L
 
-/** How much later each placeholder breathes per screen width across, so a row breathes as a wave. */
 private const val WAVE_DELAY_MS = 480L
 
-/**
- * The standard loading placeholder: no moving highlight, just a calm pulse. Each placeholder
- * breathes between two surface tones (lifting toward a hint of the theme's primary at its
- * brightest), eased in and out. Placeholders further across the screen breathe a little later,
- * so a row of cards pulses as one soft wave from left to right. Every placeholder runs off the
- * same frame clock, so they stay in step. Clip before it: it fills whatever bounds it's given.
- */
 fun Modifier.loadingPulse(): Modifier = composed {
     val scheme = MaterialTheme.colorScheme
     val isDark = scheme.surface.luminance() < 0.5f
@@ -52,10 +41,8 @@ fun Modifier.loadingPulse(): Modifier = composed {
     this
         .onGloballyPositioned { originX = it.positionInRoot().x }
         .drawBehind {
-            // Where this placeholder sits across the screen sets how far behind the wave it runs
             val delay = (originX / screenWidth).coerceIn(0f, 1.5f) * WAVE_DELAY_MS
             val phase = ((frameTimeMs - delay) % PULSE_MS + PULSE_MS) % PULSE_MS / PULSE_MS
-            // 0 → 1 → 0, eased at both ends
             val breath = (1f - cos(2f * PI.toFloat() * phase)) / 2f
             drawRect(lerp(resting, bright, breath))
         }

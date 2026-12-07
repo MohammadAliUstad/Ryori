@@ -9,7 +9,6 @@ import com.yugentech.ryori.data.local.RecentRecipeEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
-import timber.log.Timber
 
 data class KitchenStats(
     val recipesViewed: Long = 0,
@@ -17,14 +16,10 @@ data class KitchenStats(
     val favouriteCuisine: String? = null
 )
 
-// Everything the app learns from how the user cooks: recently viewed recipes and a few
-// running stats, all stored locally in Room. Recording never throws: stats are a nice-to-have
-// and must never break opening a recipe.
 class KitchenRepository(
     private val recentDao: RecentRecipeDao,
     private val statsDao: KitchenStatsDao
 ) {
-
     val stats: Flow<KitchenStats> = combine(
         statsDao.counter(STAT_RECIPES_VIEWED),
         statsDao.counter(STAT_INGREDIENTS_TICKED),
@@ -58,12 +53,11 @@ class KitchenRepository(
             recentDao.trim(keep = MAX_RECENT)
             statsDao.increment(STAT_RECIPES_VIEWED)
             recipe.area?.let { statsDao.incrementCuisine(it) }
-        }.onFailure { Timber.w(it, "Couldn't record recipe view") }
+        }
     }
 
     suspend fun recordIngredientTicked() {
         runCatching { statsDao.increment(STAT_INGREDIENTS_TICKED) }
-            .onFailure { Timber.w(it, "Couldn't record ingredient tick") }
     }
 
     suspend fun clearRecent() {

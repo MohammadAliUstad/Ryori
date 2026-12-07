@@ -2,7 +2,6 @@ package com.yugentech.ryori.theme.config
 
 import com.yugentech.ryori.theme.AppFont
 
-// Holds all user-customizable theme settings in a single state object
 data class ThemeConfiguration(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val colorTheme: ColorTheme = ColorTheme.CANYON,

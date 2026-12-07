@@ -47,20 +47,17 @@ fun ThemeColorSelector(
                     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xs)
                 ) {
                     rowOptions.forEach { option ->
-                        // Each tile is drawn in the scheme it would give, in the current mode
                         ThemeCard(
                             name = stringResource(option.displayName),
                             scheme = getColorScheme(themeConfig.copy(colorTheme = option.colorTheme)),
                             isSelected = themeConfig.colorTheme == option.colorTheme,
                             onClick = {
-                                // A simple fade from the old colours to the new, across the whole screen
                                 val apply = { viewModel.updateTheme(themeConfig.copy(colorTheme = option.colorTheme)) }
                                 reveal?.fade(apply, COLOR_THEME_FADE_MS) ?: apply()
                             },
                             modifier = Modifier.weight(1f)
                         )
                     }
-                    // An odd last theme keeps its half width
                     if (rowOptions.size == 1) Spacer(Modifier.weight(1f))
                 }
             }

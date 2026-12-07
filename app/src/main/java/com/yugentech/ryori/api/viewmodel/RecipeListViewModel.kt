@@ -22,7 +22,6 @@ data class RecipeListUiState(
 class RecipeListViewModel(
     private val repository: RecipeRepository
 ) : ViewModel() {
-
     private val _uiState = MutableStateFlow(RecipeListUiState())
     val uiState: StateFlow<RecipeListUiState> = _uiState.asStateFlow()
 

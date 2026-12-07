@@ -38,9 +38,6 @@ import com.yugentech.ryori.ui.main.mainScreen.components.BottomNavBar
 
 private val tabs = BottomBarScreen.all
 
-// Same structure as Quill's MainScreen: the Scaffold only owns the bottom bar, each tab owns
-// its own Scaffold + top bar, tabs switch with a directional slide, and each tab's state
-// (scroll position etc.) is kept while you're on another tab.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
@@ -59,11 +56,9 @@ fun MainScreen(
     val context = LocalContext.current
 
     val homeIndex = tabs.indexOf(BottomBarScreen.Home)
-    // Saved as an index since the BottomBarScreen objects themselves aren't saveable.
     var currentTabIndex by rememberSaveable { mutableIntStateOf(homeIndex) }
     val currentTab = tabs[currentTabIndex]
 
-    // e.g. "Find something to cook" on an empty Recently viewed screen lands on Search.
     LaunchedEffect(requestedTab) {
         if (requestedTab == null) return@LaunchedEffect
         tabs.indexOfFirst { it.route == requestedTab }
@@ -99,8 +94,6 @@ fun MainScreen(
             )
         }
     ) { scaffoldPadding ->
-        // As in Sessions, the pages run down under the floating dock (each tab's list pads its
-        // end by this much), so the dock floats over the page instead of sitting on its own band.
         val bottomInset = scaffoldPadding.calculateBottomPadding()
         val innerPadding = PaddingValues(
             top = scaffoldPadding.calculateTopPadding(),
@@ -111,8 +104,6 @@ fun MainScreen(
             AnimatedContent(
                 targetState = currentTab,
                 transitionSpec = {
-                    // As in Sessions: the same shared axis X as opening a screen, moving the way
-                    // the tab bar reads
                     val navigatingRight = tabs.indexOf(targetState) > tabs.indexOf(initialState)
                     transitions.tabSwitch(forward = navigatingRight)
                 },
@@ -147,8 +138,6 @@ fun MainScreen(
                 }
             }
 
-            // A soft fade into the background along the bottom, under the dock, so the page
-            // dissolves away behind it instead of being cut off at a hard edge
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -160,8 +149,6 @@ fun MainScreen(
     }
 }
 
-/** Space left between the end of a page's content and the top of the nav dock. */
 private val DockContentGap = 8.dp
 
-/** How far the bottom fade reaches above the dock. */
 private val BottomFadeExtra = 24.dp

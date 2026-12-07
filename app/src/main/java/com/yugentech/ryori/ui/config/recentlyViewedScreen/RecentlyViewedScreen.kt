@@ -55,7 +55,6 @@ import com.yugentech.ryori.ui.config.settingsScreen.components.ConfirmDialog
 import com.yugentech.ryori.ui.main.mainScreen.components.RecipeCard
 import org.koin.androidx.compose.koinViewModel
 
-// The last recipes the user opened, newest first (stored in Room, see KitchenRepository).
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecentlyViewedScreen(
@@ -118,7 +117,6 @@ fun RecentlyViewedScreen(
     ) { innerPadding ->
         val list = recipes
         when {
-            // Still reading from the database: a blank frame rather than a flash of the empty state.
             list == null -> Box(Modifier.fillMaxSize())
 
             list.isEmpty() -> EmptyRecent(
@@ -158,7 +156,6 @@ fun RecentlyViewedScreen(
     }
 }
 
-// Same layout as Quill's empty highlights: illustration, bold title, two-line hint, no button.
 @Composable
 private fun EmptyRecent(modifier: Modifier = Modifier) {
     Box(

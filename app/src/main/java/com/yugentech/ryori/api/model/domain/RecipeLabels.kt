@@ -4,8 +4,6 @@ import com.yugentech.ryori.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
 
-// TheCocktailDB category names, with friendlier labels for the non-alcoholic drinks Ryori
-// shows. "Cocktail" becomes "Mocktails" because only non-alcoholic entries are kept.
 object DrinkCategories {
     val all: List<Pair<String, Int>> = listOf(
         "Cocktail" to R.string.drink_mocktails,
@@ -18,14 +16,12 @@ object DrinkCategories {
         "Other / Unknown" to R.string.drink_more
     )
 
-    // The friendly label in the app's language; a category we don't know keeps its own name.
     @Composable
     fun label(category: String): String =
         all.firstOrNull { it.first.equals(category, ignoreCase = true) }?.second
             ?.let { stringResource(it) } ?: category
 }
 
-// Flag emoji for TheMealDB's cuisine names ("areas").
 object CuisineFlags {
     private val countryCodes = mapOf(
         "Algerian" to "DZ", "American" to "US", "Argentinian" to "AR", "Australian" to "AU",
@@ -48,7 +44,6 @@ object CuisineFlags {
     }
 }
 
-// Title for a recipe list screen, from what it's filtered by.
 @Composable
 fun RecipeFilter.titleFor(value: String): String = when (this) {
     RecipeFilter.CATEGORY -> value

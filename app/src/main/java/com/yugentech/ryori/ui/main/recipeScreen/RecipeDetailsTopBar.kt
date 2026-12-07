@@ -27,9 +27,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
 
-// Same top bar as Quill's BookDetailsTopBar: a transparent bar over the hero image with a
-// surface gradient that fades in as content scrolls under it, and a title + subtitle that
-// appear once the user has scrolled past the top.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecipeDetailsTopBar(

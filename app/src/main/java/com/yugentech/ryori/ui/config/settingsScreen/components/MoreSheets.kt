@@ -46,7 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextRange
@@ -58,14 +57,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.yugentech.ryori.data.settings.SettingsRepository
 import com.yugentech.ryori.theme.tokens.corners
-import com.yugentech.ryori.ui.main.mainScreen.components.RyoriDialog
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 
-// --- Name --------------------------------------------------------------------------------
-
-// Same sheet Quill uses to rename a category: drag handle, bold title, a filled text field
-// that gets focus once the sheet is open, and Cancel / Save aligned to the end.
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun EditNameSheet(
@@ -90,9 +84,6 @@ fun EditNameSheet(
     val currentText = textFieldValue.text
     val canSave = currentText.isNotBlank() && currentText.trim() != currentName
 
-    // Save eases between its disabled and enabled colours instead of snapping, on the theme's
-    // effects spring (no bounce). Both states get the same animated colour, so the button's own
-    // enabled/disabled switch can't cut the animation short.
     val defaultSaveColors = ButtonDefaults.buttonColors()
     val colorSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
     val saveContainerColor by animateColorAsState(
@@ -197,7 +188,6 @@ fun EditNameSheet(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // No haptic on Cancel: like every dialog, only the action button gives feedback.
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
@@ -216,12 +206,6 @@ fun EditNameSheet(
     }
 }
 
-// --- Confirmations ---------------------------------------------------------------------------
-
-// Confirms an action, then closes itself. The same dialog Sessions uses to delete a session or
-// template: a plain Material alert with the title and message at the start, and a text "Cancel"
-// beside a solid action button at the end. destructive = true (clear, delete) makes the action red.
-// The action button gives a Confirm haptic; Cancel and tapping outside give none.
 @Composable
 fun ConfirmDialog(
     title: String,

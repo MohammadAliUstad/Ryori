@@ -118,12 +118,6 @@ import kotlin.math.roundToInt
 import kotlin.math.sign
 import kotlin.math.sin
 
-// ---------------------------------------------------------------- Shared pieces
-
-/**
- * A 0 → 1 entrance that starts [delayMs] after the scene becomes [active], on a soft spring
- * (it overshoots a touch, so things settle rather than stop).
- */
 @Composable
 private fun rememberEntrance(active: Boolean, delayMs: Int): Animatable<Float, *> {
     val progress = remember { Animatable(0f) }
@@ -136,14 +130,12 @@ private fun rememberEntrance(active: Boolean, delayMs: Int): Animatable<Float, *
     return progress
 }
 
-/** Fades in and rises [rise] into place as [progress] runs 0 → 1. */
 private fun Modifier.rise(progress: () -> Float, rise: Dp = 24.dp): Modifier = graphicsLayer {
     val t = progress()
     alpha = t.coerceIn(0f, 1f)
     translationY = (1f - t) * rise.toPx()
 }
 
-/** A scene's headline and the line under it, rising in after [delayMs]. */
 @Composable
 private fun SceneText(title: String, body: String, active: Boolean, delayMs: Int) {
     val titleIn = rememberEntrance(active, delayMs)
@@ -170,7 +162,6 @@ private fun SceneText(title: String, body: String, active: Boolean, delayMs: Int
     }
 }
 
-/** A hint with an icon: plain primary text straight on the aura, no container. */
 @Composable
 private fun Hint(text: String, icon: ImageVector, modifier: Modifier = Modifier) {
     val primary = MaterialTheme.colorScheme.primary
@@ -184,7 +175,6 @@ private fun Hint(text: String, icon: ImageVector, modifier: Modifier = Modifier)
     }
 }
 
-/** Every scene's frame: centred, with room at the sides. */
 @Composable
 private fun SceneColumn(content: @Composable () -> Unit) {
     Column(
@@ -196,7 +186,6 @@ private fun SceneColumn(content: @Composable () -> Unit) {
     ) { content() }
 }
 
-/** One of the paper theme's three container tones, with the colour that reads on it. */
 @Composable
 private fun tone(index: Int): Pair<Color, Color> {
     val colors = paperColors()
@@ -206,8 +195,6 @@ private fun tone(index: Int): Pair<Color, Color> {
         else -> colors.tertiaryContainer to colors.onTertiaryContainer
     }
 }
-
-// ---------------------------------------------------------------- 1. Discover: a deck of dishes
 
 private class Dish(val name: String, @param:StringRes val cuisine: Int, val area: String, val icon: ImageVector)
 
@@ -222,19 +209,10 @@ private val Dishes = listOf(
     Dish("Moussaka", R.string.cuisine_greek, "Greek", Icons.Rounded.BakeryDining)
 )
 
-/** How many cards of the deck show at once: the top one and two waiting behind it. */
 private const val DECK_DEPTH = 3
 
-/** How far the deck's cards and shadows can reach past its 280 x 316 box (the back card sits
- * lower and tilted), so its fading frame can hold all of it. */
 private val DeckOverhang = 60.dp
 
-/**
- * A deck of dish cards. Drag the top card sideways and it tilts with the finger; let go past
- * the threshold and it's thrown off, the next card rising up into its place (a tap throws it
- * too). Shortly after the scene opens, the top card leans out and back once, so the deck
- * reads as something to swipe.
- */
 @Composable
 internal fun DiscoverScene(active: Boolean) {
     val haptic = LocalHapticFeedback.current
@@ -244,7 +222,6 @@ internal fun DiscoverScene(active: Boolean) {
     val hintIn = rememberEntrance(active, 1300)
     val flingAway = with(density) { 440.dp.toPx() }
     val threshold = with(density) { 90.dp.toPx() }
-    // Counts up forever: each card keeps its identity as it moves from the back to the top
     var topCard by remember { mutableIntStateOf(0) }
     val drag = remember { Animatable(0f) }
     var touched by remember { mutableStateOf(false) }
@@ -272,25 +249,17 @@ internal fun DiscoverScene(active: Boolean) {
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(width = 280.dp, height = 316.dp)
         ) {
-          // The deck fades in on a layer, and a fading layer is drawn off screen clipped to its own
-          // bounds: the back card, lower and tilted with its shadow, hangs past the 280 x 316 box
-          // and would be cut off until the fade ends. This frame is bigger on every side (centred,
-          // so nothing moves) and holds the whole deck, overhang included.
           Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .requiredSize(width = 280.dp + DeckOverhang * 2, height = 316.dp + DeckOverhang * 2)
                 .rise({ deckIn.value }, 40.dp)
           ) {
-            // Back to front, so the top card draws last
             for (depth in DECK_DEPTH - 1 downTo 0) {
                 val card = topCard + depth
                 key(card) {
                     val dish = Dishes[card % Dishes.size]
-                    // Each card leans its own way, kept as it moves up the deck
                     val lean = if (card % 2 == 0) 7f else -7f
-                    // A card joining the back of the deck after a throw fades in and settles up
-                    // from one step further back; the opening cards are already in place
                     val appear = remember { Animatable(if (card < DECK_DEPTH) 1f else 0f) }
                     LaunchedEffect(Unit) {
                         appear.animateTo(1f, tween(380, easing = FastOutSlowInEasing))
@@ -302,14 +271,10 @@ internal fun DiscoverScene(active: Boolean) {
                                 translationX = drag.value
                                 rotationZ = drag.value / flingAway * 18f
                             } else {
-                                // The cards behind move up a step as the top one is pulled away
                                 val pull = (abs(drag.value) / threshold).coerceIn(0f, 1f)
                                 val step = depth - pull + (1f - appear.value)
                                 alpha = appear.value
-                                // Fade the drawing itself rather than an off-screen copy clipped
-                                // to the card, which would cut its shadow off while it fades in
                                 compositingStrategy = CompositingStrategy.ModulateAlpha
-                                // Far enough out that the waiting cards' edges show around the top one
                                 val scale = 1f - step * 0.05f
                                 scaleX = scale
                                 scaleY = scale
@@ -336,7 +301,6 @@ internal fun DiscoverScene(active: Boolean) {
                                     },
                                     onDragCancel = { scope.launch { drag.animateTo(0f, spring()) } },
                                     onHorizontalDrag = { change, dx ->
-                                        // Consumed, so the pager under the card doesn't page
                                         change.consume()
                                         scope.launch { drag.snapTo(drag.value + dx) }
                                     }
@@ -367,7 +331,6 @@ internal fun DiscoverScene(active: Boolean) {
     }
 }
 
-/** One dish: a tall card in a soft gradient of one container tone, its flag, art and name. */
 @Composable
 private fun DishCard(dish: Dish, tone: Int, modifier: Modifier = Modifier) {
     val colors = paperColors()
@@ -421,8 +384,6 @@ private fun DishCard(dish: Dish, tone: Int, modifier: Modifier = Modifier) {
     }
 }
 
-// ---------------------------------------------------------------- 2. Cook along: into the pot
-
 private class Ingredient(@param:StringRes val name: Int, val icon: ImageVector)
 
 private val PotIngredients = listOf(
@@ -434,11 +395,6 @@ private val PotIngredients = listOf(
     Ingredient(R.string.onb_ing_nori, Icons.Rounded.Layers)
 )
 
-/**
- * A glass pot over the ingredients for a bowl of ramen. Tap an ingredient and it goes in: the
- * broth rises with a splash and the steam grows. Left alone, the ingredients go in by
- * themselves; once the pot is full a check pops up, then it empties for another go.
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun IngredientsScene(active: Boolean) {
@@ -501,7 +457,6 @@ internal fun IngredientsScene(active: Boolean) {
     val ink = MaterialTheme.colorScheme.onBackground
     val broth = MaterialTheme.colorScheme.primary
     val onBroth = MaterialTheme.colorScheme.onPrimary
-    // The handles and the lid are solid: drawn in the full ink colour, no transparency at all
     val handle = ink
     val lid = ink
 
@@ -532,7 +487,6 @@ internal fun IngredientsScene(active: Boolean) {
                     )
                 }
 
-                // Steam: three wisps drifting up, stronger the fuller the pot
                 val strength = level.value.coerceIn(0f, 1f)
                 if (strength > 0f) {
                     for (i in 0..2) {
@@ -555,7 +509,6 @@ internal fun IngredientsScene(active: Boolean) {
                     }
                 }
 
-                // The glass and the broth inside it
                 drawPath(body, ink.copy(alpha = 0.07f))
                 val surface = bottom - 6.dp.toPx() - level.value * (bottom - potTop - 20.dp.toPx())
                 if (level.value > 0.001f) {
@@ -577,8 +530,6 @@ internal fun IngredientsScene(active: Boolean) {
                     }
                 }
                 drawPath(body, ink.copy(alpha = 0.35f), style = Stroke(width = 2.dp.toPx()))
-                // The handles, after the glass and the broth: each reaches a little into the pot,
-                // and drawn first the rising broth and the glass painted over their inner ends
                 drawRoundRect(
                     handle,
                     topLeft = Offset(left - 20.dp.toPx(), potTop + 14.dp.toPx()),
@@ -591,7 +542,6 @@ internal fun IngredientsScene(active: Boolean) {
                     size = Size(24.dp.toPx(), 10.dp.toPx()),
                     cornerRadius = CornerRadius(5.dp.toPx())
                 )
-                // The rim
                 drawRoundRect(
                     lid,
                     topLeft = Offset(left - 8.dp.toPx(), potTop - 6.dp.toPx()),
@@ -599,7 +549,6 @@ internal fun IngredientsScene(active: Boolean) {
                     cornerRadius = CornerRadius(5.dp.toPx())
                 )
 
-                // A splash as something goes in: two drops jump up from the surface and fall back
                 val s = splash.value
                 if (s < 1f) {
                     val jump = sin(PI.toFloat() * s) * 22.dp.toPx()
@@ -614,7 +563,6 @@ internal fun IngredientsScene(active: Boolean) {
                     }
                 }
             }
-            // Full: a check pops up out of the broth
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -690,7 +638,6 @@ internal fun IngredientsScene(active: Boolean) {
     }
 }
 
-/** An ingredient waiting to go in: glassy until it's added, then lit in the accent with a check. */
 @Composable
 private fun IngredientChip(
     ingredient: Ingredient,
@@ -741,8 +688,6 @@ private fun IngredientChip(
     }
 }
 
-// ---------------------------------------------------------------- 3. Explore: around the world
-
 private class Stop(@param:StringRes val name: Int, val area: String)
 
 private val Stops = listOf(
@@ -756,14 +701,8 @@ private val Stops = listOf(
     Stop(R.string.cuisine_tunisian, "Tunisian")
 )
 
-/** How far the flags orbit from the centre. */
 private val OrbitRadius = 118.dp
 
-/**
- * Cuisines circling the globe: flags drift slowly round a dotted orbit and the one being visited
- * swells, its name in the bubble at the centre. It hops from stop to stop on its own; the flags
- * are just to look at.
- */
 @Composable
 internal fun ExploreScene(active: Boolean) {
     val density = LocalDensity.current
@@ -793,7 +732,6 @@ internal fun ExploreScene(active: Boolean) {
             modifier = Modifier
                 .size(300.dp)
                 .graphicsLayer {
-                    // The whole globe grows into place rather than rising
                     val t = orbitIn.value
                     alpha = t.coerceIn(0f, 1f)
                     scaleX = 0.8f + 0.2f * t
@@ -812,7 +750,6 @@ internal fun ExploreScene(active: Boolean) {
                 )
                 drawCircle(ring.copy(alpha = 0.08f), radius = radius * 0.62f)
             }
-            // The cuisine being visited
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -865,7 +802,6 @@ internal fun ExploreScene(active: Boolean) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        // Placed from the spin at layout time, so the orbit never recomposes
                         .offset {
                             val angle = Math.toRadians((spin + i * 360f / Stops.size - 90f).toDouble())
                             IntOffset((cos(angle) * radius).roundToInt(), (sin(angle) * radius).roundToInt())
@@ -893,8 +829,6 @@ internal fun ExploreScene(active: Boolean) {
     }
 }
 
-// ---------------------------------------------------------------- 4. Your kitchen: snapshots
-
 private class Snapshot(val name: String, @param:StringRes val cuisine: Int, val icon: ImageVector)
 
 private val Snapshots = listOf(
@@ -904,7 +838,6 @@ private val Snapshots = listOf(
     Snapshot("Mojito", R.string.onb_cocktail, Icons.Rounded.LocalBar)
 )
 
-// Where each snapshot lands in the fan
 private val FanX = listOf(-84, -28, 28, 84)
 private val FanY = listOf(20, 4, 4, 20)
 private val FanTilt = listOf(-14f, -5f, 5f, 14f)
@@ -912,10 +845,6 @@ private val FanTilt = listOf(-14f, -5f, 5f, 14f)
 private const val DEMO_VIEWED = 36
 private const val DEMO_TICKED = 128
 
-/**
- * The recipes you've opened, dealt out like snapshots into a fan. Tap one and it lifts out of
- * the fan; tap again and it drops back. Underneath, the kitchen's stats count up.
- */
 @Composable
 internal fun KitchenScene(active: Boolean) {
     val haptic = LocalHapticFeedback.current
@@ -999,7 +928,6 @@ internal fun KitchenScene(active: Boolean) {
     }
 }
 
-/** A recipe as an instant photo: a white border, the dish in a container tone, its name below. */
 @Composable
 private fun Polaroid(snapshot: Snapshot, tone: Int, modifier: Modifier = Modifier) {
     val colors = paperColors()
@@ -1041,7 +969,6 @@ private fun Polaroid(snapshot: Snapshot, tone: Int, modifier: Modifier = Modifie
     }
 }
 
-/** One kitchen stat: a big value over its name, on a glassy wash. */
 @Composable
 private fun StatPill(value: String, label: String, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme

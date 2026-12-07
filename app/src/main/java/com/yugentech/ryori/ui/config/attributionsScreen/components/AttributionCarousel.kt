@@ -33,19 +33,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.yugentech.ryori.theme.tokens.spacing
 
-/**
- * The credit cards, paged edge to edge: [contentPadding] insets the cards so they line up with
- * the rest of the screen at rest, while the pager itself spans the full width. Paging dots as on
- * the Discover carousel.
- */
 @Composable
 fun AttributionCarousel(contentPadding: PaddingValues = PaddingValues(0.dp)) {
     val pagerState = rememberPagerState(pageCount = { 2 })
 
-    // The cards differ in height, and a pager takes the height of the pages on screen, so it
-    // would grow and shrink mid-swipe and shift everything below. Both pages are measured up
-    // front (beyondViewportPageCount), the tallest is kept, and the pager holds that height
-    // with every card filling it.
     val density = LocalDensity.current
     var tallest by remember { mutableIntStateOf(0) }
 
@@ -70,7 +61,6 @@ fun AttributionCarousel(contentPadding: PaddingValues = PaddingValues(0.dp)) {
 
         Spacer(modifier = Modifier.height(MaterialTheme.spacing.m))
 
-        // The Discover carousel's dots: the current one stretches into a pill
         Row(
             modifier = Modifier
                 .fillMaxWidth()

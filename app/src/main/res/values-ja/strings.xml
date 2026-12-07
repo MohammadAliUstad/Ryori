@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Machine-written translation; have a native speaker review before release. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="selected">選択中</string>
     <string name="version">バージョン 1.0.0</string>
@@ -193,7 +192,6 @@
     <string name="about_terms">利用規約</string>
     <string name="attributions">クレジット</string>
     <string name="about_attributions_subtitle">オープンソースとクレジット</string>
-    <string name="about_icon_cd">情報アイコン</string>
     <string name="app_description">Ryori は毎日の食事を小さな冒険に変えます。世界中の料理を見つけて、手順どおりに一緒に作り、ついでにモクテルも作りましょう。</string>
     <string name="exit_title">アプリを終了</string>
     <string name="exit_message">Ryori を終了しますか？</string>
@@ -344,7 +342,6 @@
     <string name="onboarding_cook_body">材料をチェックしながら手順どおりに進めましょう。手がふさがっている間も画面はオンのままです。</string>
     <string name="onboarding_explore_title">世界を探索しよう</string>
     <string name="onboarding_explore_body">名前で検索したり、カテゴリや各国料理、冷蔵庫にある材料から探したりできます。</string>
-    <string name="theme_mode_amoled">AMOLED</string>
     <string name="onb_cocktail">カクテル</string>
     <string name="onboarding_kitchen_title">キッチンが覚えています</string>
     <string name="onboarding_kitchen_body">開いたレシピはすぐ手の届くところに残り、料理の記録も少しずつたまります。すべて端末に保存されます。</string>

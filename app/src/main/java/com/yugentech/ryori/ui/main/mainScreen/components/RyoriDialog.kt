@@ -34,11 +34,6 @@ import com.yugentech.ryori.theme.tokens.elevation
 import com.yugentech.ryori.theme.tokens.icons
 import com.yugentech.ryori.theme.tokens.spacing
 
-// Every dialog in Ryori, in the same design as Sessions: a rounded card with a large icon,
-// a centered title and message, then a text "Cancel" next to a solid action button.
-// Without an icon, the title and message sit at the start instead.
-// destructive = true (clear, delete...) switches the icon and action button to error colours.
-// The action button gives a Confirm haptic; Cancel and tapping outside give none.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RyoriDialog(

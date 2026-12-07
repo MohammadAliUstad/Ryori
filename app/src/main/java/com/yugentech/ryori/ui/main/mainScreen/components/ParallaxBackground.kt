@@ -31,14 +31,12 @@ import coil.imageLoader
 import coil.request.ImageRequest
 import kotlinx.coroutines.delay
 
-// One photo in the background stack, with its own fade-in.
 private class BackgroundLayer(val url: String?) {
     val alpha = Animatable(0f)
 }
 
 private const val BACKGROUND_FADE_MILLIS = 600
 
-// How long the carousel must rest on a card before the background starts changing to it.
 private const val BACKGROUND_SETTLE_MILLIS = 250L
 
 @Composable
@@ -50,19 +48,13 @@ fun ParallaxBackground(
     val bgColor = MaterialTheme.colorScheme.background
     val context = LocalContext.current
 
-    // Photos stacked bottom to top. A new photo goes on top and fades in over the old one; once
-    // it is fully shown, everything under it is dropped. If another swipe comes mid-fade, the
-    // half-faded photo just stays where it is under the newer one, so nothing ever jumps.
     val layers = remember { mutableStateListOf<BackgroundLayer>() }
 
     LaunchedEffect(imageUrl) {
         if (layers.lastOrNull()?.url == imageUrl) return@LaunchedEffect
 
-        // Wait a moment before switching. If the user swipes on (1 → 2 → 3 quickly), this effect
-        // is cancelled and restarted for the next photo, so the in-between photo is never shown.
         if (layers.isNotEmpty()) delay(BACKGROUND_SETTLE_MILLIS)
 
-        // Load the photo first, so the fade never starts on an empty image (that was the blink).
         if (imageUrl != null) {
             context.imageLoader.execute(ImageRequest.Builder(context).data(imageUrl).build())
         }
@@ -72,7 +64,6 @@ fun ParallaxBackground(
         if (layers.size == 1) {
             layer.alpha.snapTo(1f)
         } else {
-            // Eases in and out evenly, so the fade starts and ends gently.
             layer.alpha.animateTo(1f, tween(BACKGROUND_FADE_MILLIS, easing = EaseInOutSine))
         }
 
@@ -96,8 +87,6 @@ fun ParallaxBackground(
                 clip = true
             }
     ) {
-        // The 50% see-through is on the whole stack, so two photos overlapping mid-fade don't
-        // look darker than one.
         Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.5f }) {
             layers.forEach { layer ->
                 key(layer) {
@@ -105,7 +94,6 @@ fun ParallaxBackground(
                         model = layer.url,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        // Darkens the photo a little so bright dishes don't wash out the header.
                         colorFilter = ColorFilter.tint(Color.Black.copy(alpha = 0.25f), BlendMode.SrcAtop),
                         modifier = Modifier
                             .fillMaxSize()

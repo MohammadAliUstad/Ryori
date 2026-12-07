@@ -47,7 +47,6 @@ fun FontSelector(
             compact = true
         )
 
-        // No ripple on the chips either
         CompositionLocalProvider(LocalRippleConfiguration provides null) {
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xs),
@@ -55,7 +54,6 @@ fun FontSelector(
             ) {
                 items(AppFont.entries) { font ->
                     val selected = currentFont == font
-                    // Plain colours, switched instantly: no fade between states
                     val container = if (selected) scheme.secondaryContainer else Color.Transparent
                     val content = if (selected) scheme.onSecondaryContainer else scheme.onSurfaceVariant
                     val outline = if (selected) Color.Transparent else scheme.outlineVariant

@@ -2,8 +2,6 @@ package com.yugentech.ryori.api.model.remote
 
 import kotlinx.serialization.Serializable
 
-// TheCocktailDB responses. Filter endpoints only fill idDrink / strDrink / strDrinkThumb;
-// lookup, search and random fill everything.
 @Serializable
 data class RemoteDrinks(
     val drinks: List<RemoteDrink?>? = null

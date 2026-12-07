@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
 const val SLOW_FADE_MS = 550
 
@@ -46,7 +45,6 @@ fun ThemeRevealHost(content: @Composable () -> Unit) {
             }
             scope.launch {
                 val frozen = runCatching { layer.toImageBitmap() }
-                    .onFailure { Timber.w(it, "Couldn't capture the screen for the theme fade") }
                     .getOrNull()
                 if (frozen == null) {
                     change()

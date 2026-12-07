@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Russian. Strings shared with Sessions use its Russian; the informal "ты" throughout, as there. -->
 <resources>
     <string name="selected">Выбрано</string>
     <string name="version">Версия 1.0.0</string>
@@ -203,7 +202,6 @@
     <string name="about_terms">Условия использования</string>
     <string name="attributions">Благодарности</string>
     <string name="about_attributions_subtitle">Открытый код и благодарности</string>
-    <string name="about_icon_cd">Значок «О приложении»</string>
     <string name="app_description">С Ryori каждое блюдо становится маленьким приключением. Открывай блюда со всего мира, готовь шаг за шагом и заодно смешай себе моктейль.</string>
     <string name="exit_title">Выход из приложения</string>
     <string name="exit_message">Точно хочешь выйти из Ryori?</string>
@@ -354,7 +352,6 @@
     <string name="onboarding_cook_body">Отмечай ингредиенты по ходу дела, следуй шагам, а экран не погаснет, пока руки заняты.</string>
     <string name="onboarding_explore_title">Открой для себя мир</string>
     <string name="onboarding_explore_body">Ищи по названию или выбирай по категории, кухне или ингредиентам, которые уже есть в холодильнике.</string>
-    <string name="theme_mode_amoled">AMOLED</string>
     <string name="onb_cocktail">Коктейль</string>
     <string name="onboarding_kitchen_title">Твоя кухня всё помнит</string>
     <string name="onboarding_kitchen_body">Открытые рецепты всегда под рукой, а пара цифр расскажет, как ты готовишь. Всё хранится на твоём устройстве.</string>

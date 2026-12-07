@@ -38,8 +38,6 @@ import com.yugentech.ryori.theme.tokens.spacing
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// Matches avd_ryori_burger's full build-up (~1.12s), rounded up. The icon rests on the
-// assembled burger and only animates when tapped.
 private const val BURGER_ANIMATION_MS = 1200L
 
 @Composable
@@ -77,7 +75,6 @@ fun AppInfoCard() {
             Box(
                 modifier = Modifier
                     .size(MaterialTheme.components.imageSizeMedium)
-                    // The icon on its launcher background, same tile as on the More from us screen.
                     .clip(RoundedCornerShape(24.dp))
                     .background(colorResource(R.color.ic_launcher_background))
                     .clickable(
@@ -86,8 +83,6 @@ fun AppInfoCard() {
                     ) { playBurger() },
                 contentAlignment = Alignment.Center
             ) {
-                // The drawable has a margin round the burger, so it fills the tile and the buns
-                // slide in from the tile's edges (the burger itself is still 64dp).
                 AnimatedRyoriIcon(
                     isAnimating = isAnimating,
                     modifier = Modifier.requiredSize(88.dp)

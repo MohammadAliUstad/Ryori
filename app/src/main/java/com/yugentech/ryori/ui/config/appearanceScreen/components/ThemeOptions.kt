@@ -4,7 +4,6 @@ import com.yugentech.ryori.R
 import androidx.annotation.StringRes
 import com.yugentech.ryori.theme.config.ColorTheme
 
-// The colour themes offered in Appearance; their colours come from the real schemes
 data class ThemeOption(
     val colorTheme: ColorTheme,
     @param:StringRes val displayName: Int

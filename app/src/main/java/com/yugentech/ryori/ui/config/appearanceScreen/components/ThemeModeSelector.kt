@@ -54,10 +54,6 @@ import com.yugentech.ryori.theme.viewmodel.ThemeViewModel
 import com.yugentech.ryori.ui.main.mainScreen.components.SectionHeader
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * Light, Dark and System as three tiny phones drawn in the colours each would give, System split
- * down the middle. Choosing one fades the whole screen to the new mode, as colour themes do.
- */
 @Composable
 fun ThemeModeSelector(
     modifier: Modifier = Modifier,
@@ -90,14 +86,12 @@ fun ThemeModeSelector(
                     modifier = Modifier
                         .weight(1f)
                         .clip(shape)
-                        // No ripple and no press scale: the screen's fade is the only feedback
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) {
                             if (!selected) {
                                 haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                // A simple fade from the old colours to the new, across the whole screen
                                 val apply = { themeViewModel.updateTheme(themeConfig.copy(themeMode = mode)) }
                                 reveal?.fade(apply, SLOW_FADE_MS) ?: apply()
                             }
@@ -142,7 +136,6 @@ fun ThemeModeSelector(
     }
 }
 
-/** A sketch of a screen: a hero card, three rows and the nav pill, in [scheme]'s colours. */
 private fun DrawScope.drawMiniPhone(scheme: ColorScheme) {
     val w = size.width
     val h = size.height
@@ -156,7 +149,6 @@ private fun DrawScope.drawMiniPhone(scheme: ColorScheme) {
         style = Stroke(width = 1.dp.toPx())
     )
 
-    // Hero card with two "text" bars
     val heroTop = pad * 1.6f
     val heroHeight = h * 0.28f
     drawRoundRect(
@@ -183,7 +175,6 @@ private fun DrawScope.drawMiniPhone(scheme: ColorScheme) {
         cornerRadius = CornerRadius(bar)
     )
 
-    // Rows: a badge and a line each
     val rowHeight = h * 0.11f
     val gap = h * 0.03f
     repeat(3) { i ->
@@ -207,7 +198,6 @@ private fun DrawScope.drawMiniPhone(scheme: ColorScheme) {
         )
     }
 
-    // Bottom nav pill
     val navHeight = h * 0.07f
     drawRoundRect(
         color = scheme.surfaceContainerHigh,

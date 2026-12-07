@@ -34,7 +34,6 @@ class RecipeRepositoryImpl(
     private val cache: ApiCache,
     private val json: Json
 ) : RecipeRepository {
-
     override suspend fun getCategories(): Result<List<Category>> = runCatching {
         val vegetarian = isVegetarian()
         foodService.getMealCategories().categories.orEmpty().mapNotNull { remote ->
@@ -49,11 +48,6 @@ class RecipeRepositoryImpl(
         }.filterNot { vegetarian && it.name.isMeatCategory() }
     }
 
-    // TheMealDB's cuisine list now names ~195 countries, most with no meals yet, which would
-    // open an empty list. Keep only cuisines with at least one recipe. On a cold cache that's
-    // ~195 requests, so they run a few at a time (a burst gets requests rejected), and a
-    // complete result is kept for the session and saved for a week, so the checks run at most
-    // weekly rather than every launch.
     override suspend fun getAreas(onProgress: (List<Area>) -> Unit): Result<List<Area>> = runCatching {
         verifiedAreas ?: areasMutex.withLock {
             verifiedAreas?.let { return@withLock it }
@@ -65,14 +59,9 @@ class RecipeRepositoryImpl(
                 verifiedAreas = savedAreas
                 return@withLock savedAreas
             }
-            // A stale list is shown while it's rechecked; with none, cuisines are reported as
-            // their checks come back (see below).
             if (savedAreas != null) onProgress(savedAreas)
             val names = areaNames()
             val checks = Semaphore(AREA_CHECK_CONCURRENCY)
-            // Answers by position. Only the run of answered names from the start is reported, so
-            // cuisines appear in list order and the shown list only ever grows at the end. They're
-            // reported in batches rather than one at a time; the last few come with the result.
             val answers = arrayOfNulls<Result<Boolean>>(names.size)
             val found = mutableListOf<Area>()
             var reported = 0
@@ -102,8 +91,6 @@ class RecipeRepositoryImpl(
             }
             val areas = results.filter { (_, hasRecipes) -> hasRecipes.getOrDefault(false) }
                 .map { (name, _) -> Area(name) }
-            // Only remember a list where every check got an answer; otherwise retry next time,
-            // and meanwhile prefer the last complete list (however old) to this partial one.
             if (results.all { it.second.isSuccess }) {
                 verifiedAreas = areas
                 cache.put(VERIFIED_AREAS_KEY, json.encodeToString(areas.map { it.name }))
@@ -114,9 +101,6 @@ class RecipeRepositoryImpl(
         }
     }
 
-    // A cuisine with recipes for Home, in a request or two rather than getAreas()' ~195. Only
-    // about 30 of TheMealDB's cuisines have meals, so random picks mostly miss; [preferred]
-    // (e.g. the featured meals' cuisines, which certainly have recipes) are tried first.
     override suspend fun getCuisineSpotlight(
         limit: Int,
         preferred: List<String>
@@ -147,8 +131,6 @@ class RecipeRepositoryImpl(
     @Volatile
     private var verifiedAreas: List<Area>? = null
 
-    // TheMealDB lists ingredients by id, and the lowest ids are the staples (chicken, salmon,
-    // beef, pork, ...), so the first entries make a good "popular" row.
     override suspend fun getPopularIngredients(limit: Int): Result<List<IngredientInfo>> =
         runCatching {
             val vegetarian = isVegetarian()
@@ -163,8 +145,6 @@ class RecipeRepositoryImpl(
         nonAlcoholicDrinks()
     }
 
-    // Meals and drinks are searched separately; if one side fails the other's results still
-    // show. Only when both fail is it an error (so "offline" isn't shown as "no results").
     override suspend fun search(query: String): Result<List<RecipeSummary>> = runCatching {
         coroutineScope {
             val meals = async {
@@ -195,8 +175,6 @@ class RecipeRepositoryImpl(
     override suspend fun getRandomRecipeId(type: RecipeType): Result<String> = runCatching {
         when (type) {
             RecipeType.MEAL -> if (isVegetarian()) {
-                // Pick from the vegetarian-friendly categories rather than rerolling random.php.
-                // If every category failed, report why (e.g. offline) rather than "not found".
                 var failure: Throwable? = null
                 VEGETARIAN_CATEGORIES.shuffled().firstNotNullOfOrNull { category ->
                     runCatching { foodService.getMealsByCategory(category).meals.orEmpty() }
@@ -208,15 +186,10 @@ class RecipeRepositoryImpl(
             } else {
                 foodService.getRandomMeal().meals?.firstOrNull()?.idMeal
             }
-            // random.php can return alcoholic drinks, so pick from the non-alcoholic list.
             RecipeType.DRINK -> nonAlcoholicDrinks().randomOrNull()?.id
         } ?: throw NotFoundException("No random $type found")
     }
 
-    // TheMealDB's random.php returns one meal per call, so fire them in parallel and drop
-    // duplicates. Individual failures are skipped; it only fails if nothing came back, and then
-    // with the first failure's cause so the user sees why (offline, timeout...).
-    // In vegetarian mode more are fetched than needed, since meat dishes get dropped.
     override suspend fun getRandomMeals(count: Int): Result<List<Recipe>> = runCatching {
         val vegetarian = isVegetarian()
         val attempts = if (vegetarian) count * 3 else count
@@ -250,8 +223,6 @@ class RecipeRepositoryImpl(
                 RecipeFilter.LETTER ->
                     foodService.getMealsByFirstLetter(value).meals.orEmpty().mapNotNull { it?.toSummary() }.withoutMeat()
 
-                // TheCocktailDB categories mix alcoholic and non-alcoholic drinks; keep only the
-                // non-alcoholic ones.
                 RecipeFilter.DRINK_CATEGORY -> {
                     val allowed = nonAlcoholicDrinks().mapTo(HashSet()) { it.id }
                     drinkService.getDrinksByCategory(value).drinks.orEmpty()
@@ -276,15 +247,9 @@ class RecipeRepositoryImpl(
             pool.filter { it.id != recipe.id }.shuffled().take(limit)
         }
 
-    // --- Vegetarian mode -------------------------------------------------------------------
-
     private suspend fun isVegetarian(): Boolean =
         runCatching { settings.current().vegetarianMode }.getOrDefault(false)
 
-    // TheMealDB list endpoints only return id, name and image, so meat dishes are recognised
-    // by being listed in one of the meat categories. Those lists come from the response cache,
-    // so this is cheap after the first call. (Dishes filed under e.g. "Side" or "Starter" can
-    // still contain meat; the API has no per-dish vegetarian flag.)
     private suspend fun meatMealIds(): Set<String> = coroutineScope {
         MEAT_CATEGORIES.map { category ->
             async {
@@ -308,12 +273,8 @@ class RecipeRepositoryImpl(
         return words.any { word -> MEAT_KEYWORDS.any { word.startsWith(it) } }
     }
 
-    // Ryori is a food app, so drinks are limited to TheCocktailDB's non-alcoholic ones. Fetched
-    // often (drinks row, category intersections, related), but the response cache keeps it cheap.
     private suspend fun nonAlcoholicDrinks(): List<RecipeSummary> =
         drinkService.getNonAlcoholicDrinks().drinks.orEmpty().mapNotNull { it?.toSummary() }
-
-    // --- Mapping ---------------------------------------------------------------------------
 
     private fun RemoteMeal.toSummary(): RecipeSummary? {
         val id = idMeal ?: return null
@@ -400,8 +361,6 @@ class RecipeRepositoryImpl(
     private fun String?.toTags(): List<String> =
         this?.split(",")?.map(String::trim)?.filter(String::isNotEmpty).orEmpty()
 
-    // Instructions come as free text: sometimes one paragraph per line, sometimes
-    // "STEP 1" / "1." headings, sometimes one long block. Normalise into readable steps.
     private fun String?.toSteps(): List<String> {
         if (this.isNullOrBlank()) return emptyList()
         val stepHeading = Regex("""^(step\s*\d+|\d+)[.:)]?$""", RegexOption.IGNORE_CASE)
@@ -415,7 +374,6 @@ class RecipeRepositoryImpl(
 
         if (lines.size > 1) return lines
 
-        // One long block: split into sentences and group them two at a time.
         val sentences = lines.firstOrNull().orEmpty()
             .split(Regex("""(?<=[.!?])\s+"""))
             .map(String::trim)
@@ -426,20 +384,15 @@ class RecipeRepositoryImpl(
     private companion object {
         const val AREA_CHECK_CONCURRENCY = 6
 
-        // How many newly found cuisines getAreas() gathers before reporting them.
         const val AREA_PROGRESS_BATCH = 8
 
-        // ApiCache entry for the checked cuisine list. Not a real URL, so no request maps to it.
         const val VERIFIED_AREAS_KEY = "ryori://verified-areas"
         const val SPOTLIGHT_ATTEMPTS = 12
 
         val MEAT_CATEGORIES = listOf("Beef", "Chicken", "Lamb", "Pork", "Goat", "Seafood")
 
-        // Used by "Surprise me" in vegetarian mode.
         val VEGETARIAN_CATEGORIES = listOf("Vegetarian", "Vegan", "Pasta", "Dessert", "Breakfast")
 
-        // Matched against the start of each word ("Chicken Breast", "Minced Beef", "Anchovies"),
-        // so "Champignon" or "Graham Crackers" don't trip over "ham". No "goat": goat cheese.
         val MEAT_KEYWORDS = listOf(
             "chicken", "beef", "pork", "lamb", "mutton", "veal", "venison", "duck", "turkey",
             "bacon", "ham", "sausage", "chorizo", "salami", "pancetta", "prosciutto", "pepperoni",

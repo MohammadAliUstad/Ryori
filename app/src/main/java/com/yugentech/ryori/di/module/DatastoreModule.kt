@@ -12,7 +12,6 @@ private val Context.themeDataStore: DataStore<Preferences> by preferencesDataSto
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 val dataStoreModule = module {
-
     single<DataStore<Preferences>>(named("theme")) {
         androidContext().themeDataStore
     }

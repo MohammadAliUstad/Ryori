@@ -19,7 +19,6 @@ fun getColorScheme(
     themeConfiguration: ThemeConfiguration,
     isSystemInDarkTheme: Boolean = isSystemInDarkTheme()
 ): ColorScheme {
-
     val isDarkMode = when (themeConfiguration.themeMode) {
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
