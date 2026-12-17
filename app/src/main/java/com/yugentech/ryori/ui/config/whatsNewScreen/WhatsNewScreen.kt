@@ -184,6 +184,13 @@ fun WhatsNewScreen(onNavigateBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xxs)
         ) {
             itemsIndexed(whatsNew) { index, item ->
+                // Each badge takes its own container colour too, cycling with the shapes, as Hajime's do
+                val colors = MaterialTheme.colorScheme
+                val (badgeColor, onBadge) = listOf(
+                    colors.primaryContainer to colors.onPrimaryContainer,
+                    colors.secondaryContainer to colors.onSecondaryContainer,
+                    colors.tertiaryContainer to colors.onTertiaryContainer
+                )[index % 3]
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m),
@@ -198,12 +205,12 @@ fun WhatsNewScreen(onNavigateBack: () -> Unit) {
                         modifier = Modifier
                             .size(44.dp)
                             .clip(shapes[index % shapes.size])
-                            .background(MaterialTheme.colorScheme.secondaryContainer)
+                            .background(badgeColor)
                     ) {
                         Icon(
                             imageVector = item.icon,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            tint = onBadge,
                             modifier = Modifier.size(22.dp)
                         )
                     }
