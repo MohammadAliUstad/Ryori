@@ -16,7 +16,7 @@ android {
         applicationId = "com.yugentech.ryori"
         minSdk = 24
         targetSdk = 37
-        versionCode = 10
+        versionCode = 11
         versionName = "1.0.0"
     }
 
@@ -41,6 +41,15 @@ android {
     kotlin {
         compilerOptions {
             jvmTarget = JvmTarget.JVM_17
+        }
+    }
+
+    // Ship every translation in the base APK. With Play's default per-language splits, only the
+    // phone's language is installed, so picking another one in the app's Language screen falls
+    // back to English in release builds (debug builds install everything, so it works there).
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 
