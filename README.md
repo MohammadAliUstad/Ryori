@@ -2,11 +2,7 @@
 
 <img src="graphics/Banner.svg" width="100%" alt="Ryori: Your Personal Food Companion"/>
 
-<p><i>A calm, beautifully crafted recipe app for discovering meals and mocktails from every kitchen in the world.</i></p>
-
 <a href="https://play.google.com/store/apps/details?id=com.yugentech.ryori"><img src="graphics/Play.svg" width="100%" alt="Get Ryori on Google Play: 10 languages, 8 themes, 0 ads"/></a>
-
-[Report a bug](https://github.com/MohammadAliUstad/Ryori/issues) &nbsp;·&nbsp; [Request a feature](https://github.com/MohammadAliUstad/Ryori/issues)
 
 </div>
 
@@ -191,6 +187,11 @@ By submitting a pull request, you agree that your contribution is licensed under
 
 ## Contact
 
-Found a bug or have an idea? [Open an issue](https://github.com/MohammadAliUstad/Ryori/issues) or [send an email](mailto:mohammadaliustad@gmail.com).
+Found a bug or have an idea? Open an issue below, or [send an email](mailto:mohammadaliustad@gmail.com).
+
+<p align="center">
+  <a href="https://github.com/MohammadAliUstad/Ryori/issues"><img src="graphics/Report.svg" width="49%" alt="Report a bug"/></a>
+  <a href="https://github.com/MohammadAliUstad/Ryori/issues"><img src="graphics/Request.svg" width="49%" alt="Request a feature"/></a>
+</p>
 
 Ryori is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech).
