@@ -4,13 +4,9 @@
 
 <p><i>A calm, beautifully crafted recipe app for discovering meals and mocktails from every kitchen in the world.</i></p>
 
-<p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.yugentech.ryori"><img alt="Get it on Google Play" src="badges/playstore.png" width="200"/></a>
-</p>
+<a href="https://play.google.com/store/apps/details?id=com.yugentech.ryori"><img src="graphics/Play.svg" width="100%" alt="Get Ryori on Google Play: 10 languages, 8 themes, 0 ads"/></a>
 
-<br/>
-
-[Report Bug](https://github.com/MohammadAliUstad/Ryori/issues) · [Request Feature](https://github.com/MohammadAliUstad/Ryori/issues) · [Download Latest Release](https://github.com/MohammadAliUstad/Ryori/releases)
+[Report a bug](https://github.com/MohammadAliUstad/Ryori/issues) &nbsp;·&nbsp; [Request a feature](https://github.com/MohammadAliUstad/Ryori/issues)
 
 </div>
 
@@ -77,14 +73,14 @@ Recipes are powered by **TheMealDB**, with non-alcoholic drinks from **TheCockta
 ## 📱 Screenshots
 
 <p align="center">
-  <img src="screenshots/Home.png" alt="Home: Dinner, decided" width="32%"/>
-  <img src="screenshots/Recipe.png" alt="Recipe: Watch it, then cook it" width="32%"/>
-  <img src="screenshots/Explore.png" alt="Explore: Cook around the world" width="32%"/>
+  <img src="screenshots/Home.png" alt="Home: Dinner, decided" width="32.6%"/>
+  <img src="screenshots/Recipe.png" alt="Recipe: Watch it, then cook it" width="32.6%"/>
+  <img src="screenshots/Explore.png" alt="Explore: Cook around the world" width="32.6%"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/Vegetarian.png" alt="Vegetarian: Go vegetarian with one switch" width="32%"/>
-  <img src="screenshots/Appearance.png" alt="Appearance: Make Ryori your own" width="32%"/>
+  <img src="screenshots/Vegetarian.png" alt="Vegetarian: Go vegetarian with one switch" width="32.6%"/>
+  <img src="screenshots/Appearance.png" alt="Appearance: Make Ryori your own" width="32.6%"/>
 </p>
 
 ---
