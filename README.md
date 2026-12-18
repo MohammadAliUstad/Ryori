@@ -2,20 +2,11 @@
 
 <img src="graphics/Feature%20Graphic.png" width="100%" alt="Ryori Feature Graphic"/>
 
-<br/>
+<br/><br/>
 
-<table border="0" width="100%">
-    <tr>
-        <td width="30%" align="center" valign="middle">
-            <img src="graphics/Icon.png" width="180" alt="Ryori App Icon"/>
-        </td>
-        <td width="70%" valign="middle">
-            <h1>Ryori</h1>
-            <h3>Your Personal Food Companion</h3>
-            <p><i>A calm, beautifully crafted recipe app for discovering meals and mocktails from every kitchen in the world.</i></p>
-        </td>
-    </tr>
-</table>
+<img src="graphics/Header.svg" width="100%" alt="Ryori: Your Personal Food Companion"/>
+
+<p><i>A calm, beautifully crafted recipe app for discovering meals and mocktails from every kitchen in the world.</i></p>
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.yugentech.ryori"><img alt="Get it on Google Play" src="badges/playstore.png" width="200"/></a>
@@ -90,40 +81,16 @@ Recipes are powered by **TheMealDB**, with non-alcoholic drinks from **TheCockta
 
 ## 📱 Screenshots
 
-<div align="center">
+<p align="center">
+  <img src="screenshots/Home.png" alt="Home: Dinner, decided" width="32%"/>
+  <img src="screenshots/Recipe.png" alt="Recipe: Watch it, then cook it" width="32%"/>
+  <img src="screenshots/Explore.png" alt="Explore: Cook around the world" width="32%"/>
+</p>
 
-<table width="100%">
-  <tr>
-    <td align="center" width="33%">
-      <img src="screenshots/Home.png" alt="Home: Cook something new" width="100%"/>
-      <br/><sub><b>Home</b></sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="screenshots/Recipe.png" alt="Recipe: Every step guided" width="100%"/>
-      <br/><sub><b>Recipe</b></sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="screenshots/Explore.png" alt="Explore: Find your craving" width="100%"/>
-      <br/><sub><b>Explore</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="screenshots/Settings.png" alt="Settings: Manage your preferences" width="100%"/>
-      <br/><sub><b>Settings</b></sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="screenshots/Appearance.png" alt="Appearance: Designed for you" width="100%"/>
-      <br/><sub><b>Appearance</b></sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="screenshots/Language.png" alt="Language: Choose your language" width="100%"/>
-      <br/><sub><b>Language</b></sub>
-    </td>
-  </tr>
-</table>
-
-</div>
+<p align="center">
+  <img src="screenshots/Vegetarian.png" alt="Vegetarian: Go vegetarian with one switch" width="32%"/>
+  <img src="screenshots/Appearance.png" alt="Appearance: Make Ryori your own" width="32%"/>
+</p>
 
 ---
 
