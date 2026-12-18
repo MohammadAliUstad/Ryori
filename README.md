@@ -86,6 +86,21 @@ Recipes are powered by **TheMealDB**, with non-alcoholic drinks from **TheCockta
 Ryori follows MVVM with a repository layer, and every network call goes through a local cache.
 
 ```text
+Language:             Kotlin
+UI Framework:         Jetpack Compose (Material 3 Expressive)
+Architecture:         MVVM + Repository pattern
+Dependency Injection: Koin
+Networking:           Ktor (OkHttp engine) + Kotlinx Serialization
+Local Database:       Room
+Preferences:          DataStore
+Concurrency:          Kotlin Coroutines & Flow
+APIs:                 TheMealDB, TheCocktailDB
+Min / Target SDK:     33 (Android 13) / 37
+```
+
+### Project Layout
+
+```text
 app/src/main/java/com/yugentech/ryori/
 ├── api/          Networking: TheMealDB & TheCocktailDB services, response cache,
 │                 repositories, error mapping, view models
@@ -113,18 +128,18 @@ A fresh copy is served without touching the network. A stale or missing one is f
 
 ### Tech Stack
 
-```text
-Language:             Kotlin 2.4
-UI:                   Jetpack Compose, Material 3 Expressive, Haze (blur), Coil, Lottie
-Architecture:         MVVM + Repository pattern
-Dependency Injection: Koin
-Networking:           Ktor (OkHttp engine) + Kotlinx Serialization
-Local Storage:        Room (response cache, stats, recently viewed), DataStore
-Navigation:           Navigation Compose
-Concurrency:          Kotlin Coroutines & Flow
-APIs:                 TheMealDB, TheCocktailDB
-Min / Target SDK:     33 / 37
-```
+* **Kotlin** - Modern, concise, and safe programming language.
+* **Jetpack Compose** - Declarative UI toolkit for building native Android interfaces.
+* **Material 3 Expressive** - The newest Material Design system for beautiful, accessible UIs.
+* **MVVM Architecture** - Separation of concerns, with a repository layer in front of the APIs.
+* **Ktor** - Calls to TheMealDB and TheCocktailDB, with Kotlinx Serialization.
+* **Room Database** - The response cache, kitchen stats and recently viewed recipes.
+* **DataStore** - Settings and preferences, stored on the device.
+* **Koin** - Lightweight dependency injection.
+* **Coil** - Recipe photos.
+* **Haze** - Glass blur effects.
+* **Coroutines & Flow** - Asynchronous programming made simple.
+* **Lottie** - Animated icons throughout the app.
 
 ---
 
@@ -132,24 +147,25 @@ Min / Target SDK:     33 / 37
 
 ### Prerequisites
 
-- Android Studio (latest stable recommended)
-- JDK 17 or higher
-- Android SDK with API 37 installed (the app runs on API 33+)
+* Android Studio (latest version recommended)
+* JDK 17 or higher
+* Android SDK API 33+
 
-No API keys are needed: Ryori uses the free public tiers of TheMealDB and TheCocktailDB.
+### Steps
 
-### 1. Clone the repository
-
+1. **Clone the Repository**
 ```bash
 git clone https://github.com/MohammadAliUstad/Ryori.git
 cd Ryori
 ```
 
-### 2. Build & run
+2. **Build & Run**
+* Open the project in Android Studio
+* Sync Gradle files
+* Select your target device/emulator
+* Click Run ▶️
 
-1. Open the project in Android Studio and sync Gradle.
-2. Select a device or emulator.
-3. Click **Run ▶️**.
+No API keys are needed: Ryori uses the free public tiers of TheMealDB and TheCocktailDB.
 
 ---
 
