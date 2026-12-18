@@ -1,16 +1,11 @@
 <div align="center">
 
-<img src="graphics/Feature%20Graphic.png" width="100%" alt="Ryori Feature Graphic"/>
-
-<br/><br/>
-
-<img src="graphics/Header.svg" width="100%" alt="Ryori: Your Personal Food Companion"/>
+<img src="graphics/Banner.svg" width="100%" alt="Ryori: Your Personal Food Companion"/>
 
 <p><i>A calm, beautifully crafted recipe app for discovering meals and mocktails from every kitchen in the world.</i></p>
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.yugentech.ryori"><img alt="Get it on Google Play" src="badges/playstore.png" width="200"/></a>
-  <a href="https://github.com/MohammadAliUstad/Ryori/releases"><img alt="Get it on Github" src="badges/github.png" width="200"/></a>
 </p>
 
 <br/>
@@ -168,13 +163,7 @@ cd Ryori
 
 ## 🤝 Contributing
 
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a pull request
+Pull requests are welcome: fork the repo, make your change on a branch, and open a pull request against `main`.
 
 ---
 
@@ -204,26 +193,8 @@ By submitting a pull request, you agree that your contribution is licensed under
 
 ---
 
-## Contact & Support
+## Contact
 
-If you run into an issue or have an idea for a future update, please open an issue on GitHub or contact the developer directly.
+Found a bug or have an idea? [Open an issue](https://github.com/MohammadAliUstad/Ryori/issues) or [send an email](mailto:mohammadaliustad@gmail.com).
 
-**Developer:** Mohammad Ali Ustad
-
-**Email:** Mohammadaliustad@gmail.com
-
-**Company:** Yugen Tech
-
-<div align="center">
-
-### Show Your Support
-
-If you find this project helpful, please consider giving it a ⭐!
-
-</div>
-
----
-
-<div align="center">
-<sub>Built with ❤️ by Yugen Tech</sub>
-</div>
+Ryori is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech). Also from the same desk: [Sessions](https://github.com/MohammadAliUstad/Sessions), a focus timer, and [Quill](https://github.com/MohammadAliUstad/Quill), an AI book reader.
