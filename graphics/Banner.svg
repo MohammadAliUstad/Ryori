@@ -26,7 +26,7 @@
 <clipPath id="card"><rect width="1024" height="700" rx="32"/></clipPath>
 <g clip-path="url(#card)">
 <rect width="1024" height="700" fill="#331A00"/>
-<rect y="500" width="200" height="200" fill="#FFFBEB"/>
+<rect y="500" width="200" height="200" fill="#FDDCB5"/>
 <!-- The app's animated icon: artwork and timings from avd_ryori_burger.xml, repeated every 5s. -->
 <svg y="500" width="200" height="200" viewBox="0 0 44 44"><g class="burger">
 <g transform="translate(6 6)"><g class="top_bun"><path class="top_bun_body" fill="#E8900A" stroke="#92400E" stroke-width="1.2" stroke-linejoin="round" d="M27.8,14C26.9,8.3,21.9,4,16,4S5.1,8.3,4.2,14H27.8z"/>
